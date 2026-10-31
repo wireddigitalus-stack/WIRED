@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-10-29T06:29:11.718Z",
+  "generatedAt": "2026-10-31T22:12:24.192Z",
   "masterDocPath": "BRAIN.md",
   "healthStatus": {
     "overall": "HEALTHY",
@@ -997,6 +997,11 @@
   ],
   "recentCommits": [
     {
+      "hash": "d0809fc",
+      "date": "2026-10-29",
+      "subject": "Center .subview-hero-lead and .subview-section-head on AI Web & SEO page"
+    },
+    {
       "hash": "3a67530",
       "date": "2026-10-29",
       "subject": "Complete final Tri-Cities SEO/GEO polish across all 17 routes, llms.txt pricing, OfferCatalog & FAQPage schemas"
@@ -1065,11 +1070,6 @@
       "hash": "26feac9",
       "date": "2026-10-28",
       "subject": "Declutter home: single slim Recent Work section (7 elements/card, 2 buttons), plain-English labels, linked service cards, one-line city links, short Since 1999 copy; move live dashboard demo to /web-design/; Team Vision kept low-key; drop self-scored grader preset"
-    },
-    {
-      "hash": "1e417bf",
-      "date": "2026-10-28",
-      "subject": "Widen and scale header nav for large desktops: 1400px+ (15in MacBook), 1800px+ and 2400px+ (27in displays)"
     }
   ]
 }

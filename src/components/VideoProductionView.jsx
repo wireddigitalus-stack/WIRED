@@ -132,7 +132,7 @@ export default function VideoProductionView({ onOpenVideoModal, onOpenContact, o
             <span>WIRED DIGITAL // GLOBAL 4K MUSIC VIDEO, OFFICIAL LYRIC VIDEO &amp; VISUALIZER PRODUCTION</span>
           </div>
           <h1 className="subview-hero-title">
-            ROCK-AND-ROLL <span className="text-yellow">VIDEO PRODUCTION</span> FOR LEGENDS
+            <span className="text-yellow">VIDEO PRODUCTION</span> FOR LEGENDS
           </h1>
 
           {/* Studio Reel Spotlight — Positioned Directly Under Headline & Above Lead Copy */}

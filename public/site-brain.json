@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-19T01:23:50.328Z",
+  "generatedAt": "2026-12-19T01:28:40.302Z",
   "masterDocPath": "BRAIN.md",
   "healthStatus": {
     "overall": "HEALTHY",
@@ -595,6 +595,12 @@
         "sizeKb": 8
       },
       {
+        "file": "src/components/HolidayAtmosphere.jsx",
+        "name": "HolidayAtmosphere.jsx",
+        "lines": 241,
+        "sizeKb": 8.8
+      },
+      {
         "file": "src/components/LegendsWall.jsx",
         "name": "LegendsWall.jsx",
         "lines": 144,
@@ -741,8 +747,8 @@
       {
         "file": "src/styles.css",
         "name": "styles.css",
-        "lines": 13251,
-        "sizeKb": 259.4
+        "lines": 13424,
+        "sizeKb": 263.2
       }
     ]
   },
@@ -1078,6 +1084,11 @@
   ],
   "recentCommits": [
     {
+      "hash": "568618d",
+      "date": "2026-12-18",
+      "subject": "Supercharge Tri-Cities Local SEO across all 4 new blog posts and BlogPosting spatialCoverage JSON-LD"
+    },
+    {
       "hash": "0d4eeee",
       "date": "2026-12-18",
       "subject": "Publish 4 approved Nov-Dec 2026 blog posts (GEO, AI Advancements, Web Speed, Holiday Thank-You) with custom 16:9 artwork"
@@ -1146,11 +1157,6 @@
       "hash": "ed3848d",
       "date": "2026-10-28",
       "subject": "WIRED-64: 'You're welcome : )' for thanks, friendly sign-off for 'no thanks/that's all/bye', soft reply to plain 'no' (none count toward lead ask)"
-    },
-    {
-      "hash": "869d8d3",
-      "date": "2026-10-28",
-      "subject": "WIRED-64 rewrite: short plain answers (<=45 words, light humor), friendly 3-question lead flow (name -> email/phone, saves question transcript), whole-word topic matching, Team Vision low-key, honest claims + real site check; brain extracted to src/utils/wired64Brain.js with scripts/test-wired64.mjs"
     }
   ]
 }

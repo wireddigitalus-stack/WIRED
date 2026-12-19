@@ -30,6 +30,7 @@ const AdminDashboardView = lazy(() => import('./components/AdminDashboardView'))
 const VideoLightboxModal = lazy(() => import('./components/VideoLightboxModal'));
 const ContactModal = lazy(() => import('./components/ContactModal'));
 const BlogView = lazy(() => import('./components/BlogView'));
+const HolidayAtmosphere = lazy(() => import('./components/HolidayAtmosphere'));
 
 export default function App() {
   const [activeTab, setActiveTab] = useState(() => {
@@ -408,10 +409,17 @@ export default function App() {
         {activeTab === 'home' && (
           <>
             {!showSeoIntro && (
-              <SpiralHero
-                onScrollToSection={handleScrollToSection}
-                onNavigateTab={handleNavigateTab}
-              />
+              <div className="home-hero-stage-wrap">
+                {deferredReady && (
+                  <Suspense fallback={null}>
+                    <HolidayAtmosphere />
+                  </Suspense>
+                )}
+                <SpiralHero
+                  onScrollToSection={handleScrollToSection}
+                  onNavigateTab={handleNavigateTab}
+                />
+              </div>
             )}
             <Since1999Section
               onNavigateTab={handleNavigateTab}

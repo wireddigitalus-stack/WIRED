@@ -1656,7 +1656,7 @@ const LEGACY_SESSION_KEY = 'wired_os_admin_unlocked';
 // The studio PIN is never stored in the site code — only this salted SHA-256 fingerprint.
 // To change the PIN: run  echo -n "wired-os-studio::NEWPIN" | shasum -a 256  and paste the hash here.
 const PIN_SALT = 'wired-os-studio::';
-const STUDIO_PIN_SHA256 = '69857de1acad560fcf56f75d704f4e329dde2de6b62f62d070ce0a6f17d46090';
+const STUDIO_PIN_SHA256 = '3e874789875d19906d4983bcc9d2f8093366ffac966667cf6a545af4196af8bc';
 
 const TRUSTED_DEVICE_TTL_MS = 30 * 24 * 60 * 60 * 1000; // re-enter PIN every 30 days per device
 const PIN_ATTEMPTS_STORAGE_KEY = 'wired_os_pin_attempts_v1';

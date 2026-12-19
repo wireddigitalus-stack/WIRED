@@ -319,10 +319,10 @@ function runDoctorChecks() {
   addCheck(
     'seo-geo-completeness',
     'SEO & GEO DEPTH',
-    'All 14 SEO pages have 2+ FAQs & valid meta lengths; llms.txt has 3-tier pricing; sitemap.xml has all 17 URLs',
+    `All ${SEO_PAGES.length} SEO pages have 2+ FAQs & valid meta lengths; llms.txt has 3-tier pricing; sitemap.xml has all ${expectedUrls.length} URLs`,
     seoGeoComplete,
     seoGeoComplete
-      ? `14/14 SEO pages have FAQPage schema • llms.txt pricing synced • 17/17 URLs in sitemap.xml`
+      ? `${SEO_PAGES.length}/${SEO_PAGES.length} SEO pages have FAQPage schema • llms.txt pricing synced • ${expectedUrls.length}/${expectedUrls.length} URLs in sitemap.xml`
       : `Missing FAQs: [${pagesMissingFaqs.join(', ')}] • Meta length: [${pagesLongMeta.join(', ')}] • llms pricing: ${llmsHasPricing} • Missing sitemap: [${missingInSitemap.join(', ')}]`
   );
 

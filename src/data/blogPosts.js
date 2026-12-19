@@ -30,6 +30,344 @@ export const BLOG_INDEX = {
 export const BLOG_POSTS = [
   // --------------------------------------------------------------------------
   {
+    slug: 'happy-holidays-2026-thank-you-wired-digital',
+    draft: false,
+    title: 'Happy Holidays & Thank You to Our Clients | Wired Digital',
+    description:
+      'A holiday thank you from Rob Neilson at Wired Digital—grateful for every client since 1999 and our 2026 partners Fast Track, Team Vision and App4That.',
+    h1: 'Happy Holidays from Wired Digital — Thank You to Every Client Since 1999 & Our 2026 Partners',
+    datePublished: '2026-12-22',
+    dateModified: '2026-12-22',
+    readMinutes: 4,
+    cover: '/blog-holiday-thank-you-2026.jpg',
+    coverAlt: 'Snowy winter evening over Appalachian mountains and glowing golden holiday lights on a historic downtown main street',
+    tags: ['Holidays', 'Community', 'Bristol VA/TN', '2026'],
+    related: ['city-bristol', 'case-fasttrack', 'case-teamvision', 'case-ringgerlaw'],
+    blocks: [
+      {
+        type: 'p',
+        text: 'As 2026 winds down here in **Bristol, VA/TN**, I wanted to pause the code, step away from the editing timeline for a minute, and simply say **thank you**.'
+      },
+      {
+        type: 'p',
+        text: 'When I started Wired Digital back in **1999**, I had no idea how many incredible business owners, record labels, artists, and neighbors I would get to build alongside over the next 27 years. Whether you trusted me with your very first website two decades ago in Jackson, TN, sent us footage for a music video or lyric video sometime since **2015**, or sat down with me here in the Tri-Cities since we made **Bristol home in 2022**—every single project, phone call, and referral means more than I can put into words.'
+      },
+      {
+        type: 'callout',
+        text: '**From our studio to your home and business:** Wishing you, your families, and your teams a peaceful Christmas, a joyful holiday season, and an unforgettable 2027.'
+      },
+      { type: 'h2', text: 'A Special Thank You to Our 2026 Clients & Partners' },
+      {
+        type: 'p',
+        text: '2026 was a milestone year for Wired Digital—not because of buzzwords, but because of the real people and businesses who trusted us to build real tools that work every single day:'
+      },
+      {
+        type: 'ul',
+        items: [
+          '**Fast Track Automotive (Bristol, TN):** Thank you for trusting us with your Volunteer Parkway dealership website and custom live admin dashboard. Seeing real local shoppers browse, click, and submit credit applications in real time has been one of the highlights of our year ([read the 30-day case study](/blog/fast-track-automotive-first-30-days/)).',
+          '**Team Vision LLC (Downtown Bristol):** Thank you for partnering with us on your website modernization and 24/7 AI tenant assistant here in downtown Bristol. It is always a privilege working with local folks investing right here in our community ([view the project](/work/team-vision/)).',
+          '**App4That Holdings (Bristol, TN):** Grateful to partner together right here in Bristol building native iOS and cloud-AI software—and even more excited for everything we are shipping together in 2027.',
+          '**Ringger Law (Jackson, TN):** Working with hometown folks in West Tennessee where Wired Digital got its start in 1999 is always special. Thank you for trusting us with your web platform, 24/7 AI intake triage, and attorney CRM ([view the project](/work/ringger-law/)).',
+          '**Our Music Industry Partners & Artists:** Thank you to Primary Wave, every label, manager, and artist who kept our 4K music video and lyric video suite rolling all year long.'
+        ]
+      },
+      { type: 'h2', text: 'Looking Ahead to 2027' },
+      {
+        type: 'p',
+        text: 'Technology moves faster every year—from sub-second custom websites and live owner dashboards to 24/7 AI assistants and Generative SEO (GEO). One thing will never change at Wired Digital: **no middlemen, no account managers, and no bloat—you work directly with me from start to finish.**'
+      },
+      {
+        type: 'p',
+        text: 'Thank you again for being part of the Wired Digital story for 27 years and counting. Have a warm, safe, and happy holiday season—and whenever you are ready to build something great in 2027, you know where to reach me at **731-616-5121**.'
+      },
+      {
+        type: 'p',
+        text: '— **Rob Neilson**, Founder & Creative Director, Wired Digital (Bristol, VA/TN)'
+      }
+    ],
+    faqs: [
+      {
+        q: 'Is Wired Digital taking on new projects for early 2027?',
+        a: 'Yes. We are booking website redesigns, 24/7 AI chatbots, custom live dashboards and remote music video edits for Q1 2027. Call or text Rob directly at 731-616-5121 to grab a spot.'
+      },
+      {
+        q: 'How does Wired Digital work with local Tri-Cities businesses?',
+        a: 'We are based right in Bristol, VA/TN and work directly with business owners across Bristol, Johnson City, Kingsport and Abingdon—flat-rate pricing, zero mandatory monthly retainers, and direct communication with Rob from kickoff to launch.'
+      }
+    ]
+  },
+
+  // --------------------------------------------------------------------------
+  {
+    slug: 'why-slow-template-websites-lose-leads',
+    draft: false,
+    title: 'Why Slow Template Websites Quietly Cost Local Leads',
+    description:
+      'How 4-second WordPress and Wix template bloat hurts Google rankings, mobile buyers and AI search visibility—and what modern custom web tech fixes.',
+    h1: 'Why Slow Legacy Template Websites Are Quietly Costing Local Businesses Leads',
+    datePublished: '2026-12-09',
+    dateModified: '2026-12-09',
+    readMinutes: 5,
+    cover: '/blog-web-speed-modernization.jpg',
+    coverAlt: 'Slow legacy blocks transforming into a fast modern frosted-glass phone and browser illustration for Wired Digital',
+    tags: ['Web Performance', 'Website Redesign', 'Technology', 'Tri-Cities'],
+    related: ['view-web-design', 'city-bristol', 'city-kingsport', 'city-abingdon'],
+    blocks: [
+      {
+        type: 'p',
+        text: 'Most business owners judge their own website on a fast office computer over office Wi-Fi. Your customers rarely see it that way. Across the Tri-Cities, **roughly 70% of local buyers** visit your site on a phone—often on cellular signal in a parking lot, on Volunteer Parkway, or from their couch at night. If your site takes four or five seconds to load, half of those buyers tap the back button before they ever see your phone number.'
+      },
+      {
+        type: 'callout',
+        text: '**Short answer:** Heavy WordPress page builders and drag-and-drop templates load dozens of scripts and plugins on every tap. Replacing that bloat with a hand-built, edge-cached site drops load times to **under one second**, improves Google Core Web Vitals, and stops silent mobile bounce-offs.'
+      },
+      { type: 'h2', text: 'What actually slows down older websites' },
+      {
+        type: 'p',
+        text: 'Even a site that looks "modern" on desktop can be crawling underneath. When we audit local business websites in **Bristol, Johnson City, Kingsport and Abingdon**, the same culprits show up almost every time:'
+      },
+      {
+        type: 'ol',
+        items: [
+          '**Plugin pileups.** A typical small-business WordPress site carries 15 to 30 plugins—sliders, form builders, security layers, popups and page builders—each injecting extra code and slowing down every page load.',
+          '**Uncompressed hero photos.** Uploading a 6 MB photo straight from a camera or phone forces every mobile visitor to download a giant file before the top of the page appears.',
+          '**Cheap shared hosting.** Crowded shared servers often take a full second or more just to start responding before the browser can even begin drawing your site.',
+          '**Layout shifts on phones.** Buttons jumping around while ads, banners or fonts finish loading make visitors mis-tap and leave.'
+        ]
+      },
+      { type: 'h2', text: 'Legacy template vs. modern edge-hosted build' },
+      {
+        type: 'table',
+        head: ['Performance & ownership factor', 'Typical WordPress / Wix Template', 'Hand-Built Edge Site (Wired Digital)'],
+        rows: [
+          ['Mobile load time', '3.0 – 5.5 seconds', 'Under 1 second (sub-0.4s cached)'],
+          ['Plugin updates & breakages', 'Constant updates & security patches', 'Zero third-party plugins to break'],
+          ['AI & Google crawlability', 'Cluttered HTML, missing schema', 'Clean static prerendered HTML + JSON-LD'],
+          ['Code ownership', 'Tied to platform or paid themes', '100% owned by your business'],
+          ['Monthly cost', 'Often $50–$150/mo agency retainer', 'Flat-rate build, zero mandatory retainer']
+        ]
+      },
+      { type: 'h2', text: 'Speed is also a ranking and AI-search signal' },
+      {
+        type: 'p',
+        text: 'Google measures real-world mobile speed through **Core Web Vitals** (especially Largest Contentful Paint—how fast your main content appears on screen). Faster sites earn better engagement, lower bounce rates, and cleaner crawl efficiency from both Googlebot and AI crawlers.'
+      },
+      {
+        type: 'p',
+        text: 'Just as important, when you modernize an older site the right way, you do **not** lose the search equity you already earned. Every legacy URL gets mapped with clean 301 permanent redirects so Google transfers your existing authority straight to the new, faster pages.'
+      },
+      { type: 'h2', text: 'How to check your own site in 30 seconds' },
+      {
+        type: 'p',
+        text: 'Pull your website up on your phone right now—off Wi-Fi—and tap through two or three pages like a new customer would. Notice how long you wait for images, menus and your phone button to become clickable.'
+      },
+      {
+        type: 'p',
+        text: 'If you want exact numbers, run your URL through the free checker on our [AI Web & SEO page](/web-design/), browse our [Tri-Cities website pricing guide](/blog/website-cost-tri-cities/), or call or text Rob at **731-616-5121**. I will tell you straight whether a quick tune-up will do the trick or if a clean rebuild will pay for itself faster.'
+      }
+    ],
+    faqs: [
+      {
+        q: 'Will rebuilding my WordPress or Wix site hurt my current Google rankings?',
+        a: 'No—when done properly, it improves them. We audit your top-performing pages, preserve the content that works, and put permanent 301 redirects in place from old URLs to new ones so search equity transfers cleanly.'
+      },
+      {
+        q: 'How fast should a local business website load on a phone?',
+        a: 'Ideally in under 1.5 seconds—and modern static/edge-hosted builds routinely paint the first screen in well under 1 second, even on cellular connections.'
+      },
+      {
+        q: 'How much does a full website modernization cost?',
+        a: 'Most small and mid-size local business redesigns run $1,850 to $3,500 flat-rate, or $3,500 to $6,500 if you add a 24/7 custom-trained AI chatbot and dedicated city landing pages.'
+      }
+    ]
+  },
+
+  // --------------------------------------------------------------------------
+  {
+    slug: 'ai-advancements-local-business-2026',
+    draft: false,
+    title: '2026 AI Advancements That Actually Help Local Business',
+    description:
+      'A straight look at the 2026 AI breakthroughs actually paying off for small and mid-size businesses—custom AI assistants, live dashboards and speed.',
+    h1: '2026 AI Advancements That Actually Help Local Businesses (Without the Hype)',
+    datePublished: '2026-11-26',
+    dateModified: '2026-11-26',
+    readMinutes: 6,
+    cover: '/blog-ai-advancements-2026.jpg',
+    coverAlt: 'Dark glass AI core connecting to frosted glass dashboard and assistant widgets for Wired Digital',
+    tags: ['AI', 'Technology', 'Automation', 'Small Business'],
+    related: ['view-ai-chatbots', 'view-custom-dashboards', 'view-web-design', 'city-bristol'],
+    blocks: [
+      {
+        type: 'p',
+        text: 'If you listen to tech headlines, AI is either about to run your entire company overnight or it is a passing fad. Neither is true. Building custom websites, apps, chatbots and dashboards in **Bristol and across the Tri-Cities** every day gives you a clear view of what actually works right now—and what is still just noise.'
+      },
+      {
+        type: 'callout',
+        text: '**Short answer:** The biggest AI shift in 2026 is not gimmicky auto-generated content. It is **focused, custom-trained tools**—24/7 assistants that know your exact business, live owner dashboards that surface real buyer intent, and faster custom software that small businesses could never afford a few years ago.'
+      },
+      { type: 'h2', text: '1. Custom-trained 24/7 AI assistants (not generic chat bubbles)' },
+      {
+        type: 'p',
+        text: 'Early website chatbots were painful to use. They gave robotic answers, got stuck in loops, and frustrated customers into leaving. In 2026, lightweight AI assistants trained specifically on your services, inventory, pricing rules and FAQs are a completely different animal:'
+      },
+      {
+        type: 'ul',
+        items: [
+          '**They answer real questions at 10:30 PM on a Sunday** when your office is closed—whether someone is checking commercial space availability, asking about urgent legal deadlines, or getting a quick estimate range.',
+          '**They stay on-rails.** A well-built assistant is restricted to your verified business facts so it never invents policies or prices.',
+          '**They capture warm leads cleanly.** Instead of forcing a visitor through a 12-field form, the assistant answers two or three questions naturally and texts or emails you their name, number and full conversation transcript.'
+        ]
+      },
+      { type: 'h2', text: '2. Custom software and live dashboards at small-business pricing' },
+      {
+        type: 'p',
+        text: 'One of the quietest—and biggest—breakthroughs of 2026 is how fast experienced engineers can now ship bespoke business tools. Features that used to require a $50,000 software agency budget and six months of meetings can now be built cleanly in weeks:'
+      },
+      {
+        type: 'ul',
+        items: [
+          '**Private live admin dashboards** that show what shoppers click, which vehicles or services get the most interest, and when new applications arrive (see our [Fast Track Automotive 30-day live dashboard breakdown](/blog/fast-track-automotive-first-30-days/)).',
+          '**Smart intake and triage workflows** that automatically sort urgent leads from general questions so your team calls the hottest prospects first.',
+          '**Native mobile and cloud-AI apps** built around real family or business needs—like the work we do alongside our Bristol partner studio, App4That Holdings.'
+        ]
+      },
+      { type: 'h2', text: '3. AI-powered search discovery (GEO)' },
+      {
+        type: 'p',
+        text: 'Buyers are no longer just typing two keywords into Google—they are having full conversations with Google AI Overviews, ChatGPT, Gemini and Perplexity. Businesses that organize their websites with clean static HTML, structured Schema.org data, clear pricing and an /llms.txt file are showing up as the recommended local choice while older template sites disappear from view. We broke down the full playbook in our [Generative SEO (GEO) guide](/blog/generative-seo-geo-tri-cities/).'
+      },
+      { type: 'h2', text: 'What is still mostly hype (skip these)' },
+      {
+        type: 'p',
+        text: 'Not everything stamped "AI" is worth your money. In 2026, we still tell clients to skip:'
+      },
+      {
+        type: 'table',
+        head: ['Skip this', 'Why'],
+        rows: [
+          ['Mass AI-spun blog spam', 'Google and AI search engines ignore generic filler—one honest post with real local numbers beats fifty generic articles.'],
+          ['Bloated SaaS subscriptions', 'Paying $200–$500/month forever for generic tools you only use 10% of drains margin fast.'],
+          ['Untrained chatbots bolted onto old sites', 'If a bot is not trained on your exact services and connected to your lead workflow, it hurts trust instead of helping.']
+        ]
+      },
+      { type: 'h2', text: 'The bottom line for 2026 and heading into 2027' },
+      {
+        type: 'p',
+        text: 'You do not need ten different AI subscriptions to stay ahead in the Tri-Cities. You need a fast website that Google and AI assistants trust, a clean way to answer and capture visitors after hours, and real visibility into what is bringing in calls.'
+      },
+      {
+        type: 'p',
+        text: 'Want to talk through what actually makes sense for your business—without a sales pitch? Check out our [24/7 AI Chatbots](/ai-chatbots/) and [Custom Dashboards](/custom-dashboards/) pages, or call or text Rob directly at **731-616-5121**.'
+      }
+    ],
+    faqs: [
+      {
+        q: 'Are AI chatbots worth it for a local service business?',
+        a: 'Yes—when trained on your exact services, pricing rules and service areas. Most local businesses miss leads after 5 PM and on weekends; a focused 24/7 assistant answers common questions immediately and sends qualified leads straight to your phone.'
+      },
+      {
+        q: 'Will an AI assistant make up wrong answers about my business?',
+        a: 'Not when built properly. We restrict each assistant to your verified business facts and set clear handoff rules so unusual questions go straight to you.'
+      },
+      {
+        q: 'How much does it cost to add a custom AI assistant or dashboard?',
+        a: 'A growth website with a 24/7 custom-trained AI chatbot typically runs $3,500 to $6,500 flat-rate, and custom platforms with a live admin dashboard typically run $5,500 to $12,000+ flat-rate with zero mandatory monthly retainers.'
+      }
+    ]
+  },
+
+  // --------------------------------------------------------------------------
+  {
+    slug: 'generative-seo-geo-tri-cities',
+    draft: false,
+    title: 'What Is Generative SEO (GEO) for Local Businesses?',
+    description:
+      'How Google AI Overviews, ChatGPT and Perplexity recommend local businesses in Bristol, Johnson City, Kingsport and Abingdon—and how to get cited.',
+    h1: 'What Is Generative SEO (GEO) — And Why Tri-Cities Businesses Need It',
+    datePublished: '2026-11-12',
+    dateModified: '2026-11-12',
+    readMinutes: 6,
+    cover: '/blog-geo-ai-search.jpg',
+    coverAlt: 'Generative SEO and AI search data pathways illustration for Wired Digital',
+    tags: ['GEO', 'AI Search', 'Local SEO', 'Tri-Cities'],
+    related: ['view-web-design', 'view-full-service-marketing', 'city-bristol', 'city-johnson-city'],
+    blocks: [
+      {
+        type: 'p',
+        text: 'For twenty years, getting found online meant one thing: showing up in Google\'s ten blue links. Today, a growing share of local buyers in **Bristol, Johnson City, Kingsport and Abingdon** never scroll through ten links at all. They ask Google AI Overviews, ChatGPT, Perplexity or Siri a direct question like "who builds custom websites in Bristol TN?" or "best pre-owned car dealer on Volunteer Parkway"—and call whoever the AI recommends first.'
+      },
+      {
+        type: 'callout',
+        text: '**Short answer:** **Generative Engine Optimization (GEO)** is the practice of structuring your website, data and business reputation so AI assistants can verify who you are, understand what you do, and confidently recommend you by name.'
+      },
+      { type: 'h2', text: 'How AI search is different from old-school SEO' },
+      {
+        type: 'p',
+        text: 'Traditional SEO focused heavily on repeating keywords and chasing backlinks. AI answer engines still care about strong local authority, but they read your website much more like a researcher checking facts before making a referral:'
+      },
+      {
+        type: 'table',
+        head: ['What matters', 'Traditional SEO', 'Generative SEO (GEO)'],
+        rows: [
+          ['Goal', 'Rank on page 1 of Google links', 'Get cited and recommended directly inside AI answers'],
+          ['How crawlers read', 'Keywords, title tags and backlinks', 'Structured entities, verified facts, FAQs and real proof'],
+          ['Hidden pricing', 'Common ("call for a quote")', 'Hurts visibility—AI prefers clear ranges and plain answers'],
+          ['Technical layer', 'Basic meta tags and sitemap', 'Full Schema.org JSON-LD graph, static HTML and /llms.txt']
+        ]
+      },
+      {
+        type: 'p',
+        text: 'If an AI crawler lands on a slow template website full of vague marketing buzzwords and zero structured data, it cannot verify your services, your cities or your track record—so it skips you and recommends a competitor whose site gives clear answers.'
+      },
+      { type: 'h2', text: 'The 5 building blocks of a GEO-ready local website' },
+      {
+        type: 'p',
+        text: 'When we build or modernize a site at Wired Digital, GEO is baked into the foundation—not bolted on later as an expensive add-on:'
+      },
+      {
+        type: 'ol',
+        items: [
+          '**Clean, crawlable HTML for AI bots.** Many modern JavaScript sites look blank to AI crawlers like OAI-SearchBot, GPTBot, PerplexityBot and ClaudeBot. Prerendering every service, city and case-study page as fast static HTML ensures every crawler reads 100% of your content on the first pass.',
+          '**A connected Schema.org JSON-LD entity graph.** Behind the scenes, structured data explicitly tells search and AI engines your legal name, founder, founding year, phone number, exact service areas (ZIP codes and cities), Google Business Profile map link, and live work examples.',
+          '**A dedicated /llms.txt manifest.** Think of /llms.txt as a clean executive summary written specifically for AI models—laying out your core services, transparent pricing, real client results and direct contact info in one structured file.',
+          '**Straight answers and FAQ blocks.** People talk to AI in full questions. Publishing clear pricing ranges, turnaround times and real answers (like our [Tri-Cities website pricing guide](/blog/website-cost-tri-cities/)) gives AI engines exact facts they can quote verbatim.',
+          '**Consistency everywhere your business appears.** Your website, Google Business Profile, social channels and local directories should agree on your exact name, phone number, cities served and core services.'
+        ]
+      },
+      { type: 'h2', text: 'Does GEO replace Google SEO?' },
+      {
+        type: 'p',
+        text: 'No—they reinforce each other. Google still drives the majority of local phone calls, especially through the Google Map Pack. The good news is that the exact same engineering that earns AI citations—fast mobile load speeds, clean city and service pages, real local case studies and structured schema—also pushes you higher in classic Google Search.'
+      },
+      { type: 'h2', text: 'How to tell if your current website is invisible to AI' },
+      {
+        type: 'p',
+        text: 'Try this 30-second test today: open ChatGPT, Perplexity and Google on your phone and ask for the best provider of your main service in your city. If your business does not show up—or if the AI gets your services, hours or location wrong—your website is not feeding search engines the structured signals they look for.'
+      },
+      {
+        type: 'p',
+        text: 'If you want to see how your current site scores on speed, Google SEO and AI readability, try the free diagnostic on our [AI Web & SEO page](/web-design/), or call or text me directly at **731-616-5121**. I will give you an honest look at what is holding your site back and how to fix it.'
+      }
+    ],
+    faqs: [
+      {
+        q: 'What is the difference between SEO and GEO?',
+        a: 'SEO helps your website rank in traditional search engine results like Google links and the Map Pack. GEO (Generative Engine Optimization) structures your site and business data so AI platforms like Google AI Overviews, ChatGPT and Perplexity can accurately cite and recommend your business.'
+      },
+      {
+        q: 'Do small businesses in the Tri-Cities really need GEO yet?',
+        a: 'Yes. Local buyers are already using AI Overviews at the top of Google and asking ChatGPT for local recommendations. Getting your site structured now gives you a major head start while most local competitors are still running unoptimized template sites.'
+      },
+      {
+        q: 'What is an llms.txt file?',
+        a: 'An /llms.txt file is a plain-text guide hosted on your website that gives AI assistants a clean, accurate summary of your business, services, service areas, pricing and key pages so they do not have to guess.'
+      }
+    ]
+  },
+
+  // --------------------------------------------------------------------------
+  {
     slug: 'website-cost-tri-cities',
     draft: false,
     title: 'How Much Does a Website Cost in the Tri-Cities? (2026)',

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-10-31T22:12:24.192Z",
+  "generatedAt": "2026-12-19T01:18:53.649Z",
   "masterDocPath": "BRAIN.md",
   "healthStatus": {
     "overall": "HEALTHY",
@@ -13,7 +13,7 @@
         "title": "All local images, mobile -sm.jpg screenshots, logos & video reels exist in public/",
         "status": "PASS",
         "passed": true,
-        "detail": "Verified 52 referenced media assets in public/"
+        "detail": "Verified 56 referenced media assets in public/"
       },
       {
         "id": "contact-sync",
@@ -58,10 +58,10 @@
       {
         "id": "seo-blog-routes",
         "category": "SEO & BLOG",
-        "title": "14 SEO routes + 2 published blog posts configured",
+        "title": "14 SEO routes + 6 published blog posts configured",
         "status": "PASS",
         "passed": true,
-        "detail": "14 SEO pages + /blog/ + /blog/website-cost-tri-cities/, /blog/fast-track-automotive-first-30-days/"
+        "detail": "14 SEO pages + /blog/ + /blog/happy-holidays-2026-thank-you-wired-digital/, /blog/why-slow-template-websites-lose-leads/, /blog/ai-advancements-local-business-2026/, /blog/generative-seo-geo-tri-cities/, /blog/website-cost-tri-cities/, /blog/fast-track-automotive-first-30-days/"
       },
       {
         "id": "brain-doc-sync",
@@ -74,21 +74,21 @@
       {
         "id": "seo-geo-completeness",
         "category": "SEO & GEO DEPTH",
-        "title": "All 14 SEO pages have 2+ FAQs & valid meta lengths; llms.txt has 3-tier pricing; sitemap.xml has all 17 URLs",
+        "title": "All 14 SEO pages have 2+ FAQs & valid meta lengths; llms.txt has 3-tier pricing; sitemap.xml has all 22 URLs",
         "status": "PASS",
         "passed": true,
-        "detail": "14/14 SEO pages have FAQPage schema • llms.txt pricing synced • 17/17 URLs in sitemap.xml"
+        "detail": "14/14 SEO pages have FAQPage schema • llms.txt pricing synced • 22/22 URLs in sitemap.xml"
       }
     ]
   },
   "summaryStats": {
     "seoPagesCount": 14,
-    "publishedBlogPostsCount": 2,
-    "totalBlogPostsCount": 2,
+    "publishedBlogPostsCount": 6,
+    "totalBlogPostsCount": 6,
     "caseStudiesCount": 3,
     "legendsCount": 34,
     "featuredVideosCount": 4,
-    "snapshotsCount": 7
+    "snapshotsCount": 8
   },
   "knowledgeTree": [
     {
@@ -444,6 +444,38 @@
         "indexPath": "/blog/",
         "posts": [
           {
+            "slug": "happy-holidays-2026-thank-you-wired-digital",
+            "path": "/blog/happy-holidays-2026-thank-you-wired-digital/",
+            "title": "Happy Holidays & Thank You to Our Clients | Wired Digital",
+            "draft": false,
+            "datePublished": "2026-12-22",
+            "readMinutes": 4
+          },
+          {
+            "slug": "why-slow-template-websites-lose-leads",
+            "path": "/blog/why-slow-template-websites-lose-leads/",
+            "title": "Why Slow Template Websites Quietly Cost Local Leads",
+            "draft": false,
+            "datePublished": "2026-12-09",
+            "readMinutes": 5
+          },
+          {
+            "slug": "ai-advancements-local-business-2026",
+            "path": "/blog/ai-advancements-local-business-2026/",
+            "title": "2026 AI Advancements That Actually Help Local Business",
+            "draft": false,
+            "datePublished": "2026-11-26",
+            "readMinutes": 6
+          },
+          {
+            "slug": "generative-seo-geo-tri-cities",
+            "path": "/blog/generative-seo-geo-tri-cities/",
+            "title": "What Is Generative SEO (GEO) for Local Businesses?",
+            "draft": false,
+            "datePublished": "2026-11-12",
+            "readMinutes": 6
+          },
+          {
             "slug": "website-cost-tri-cities",
             "path": "/blog/website-cost-tri-cities/",
             "title": "How Much Does a Website Cost in the Tri-Cities? (2026)",
@@ -515,8 +547,8 @@
       {
         "file": "src/data/blogPosts.js",
         "name": "blogPosts.js",
-        "lines": 431,
-        "sizeKb": 21.6
+        "lines": 769,
+        "sizeKb": 46
       },
       {
         "file": "src/data/seoPages.js",
@@ -690,7 +722,7 @@
         "file": "scripts/build-brain.mjs",
         "name": "build-brain.mjs",
         "lines": 554,
-        "sizeKb": 20.6
+        "sizeKb": 20.7
       },
       {
         "file": "scripts/prerender.mjs",
@@ -715,6 +747,55 @@
     ]
   },
   "snapshots": [
+    {
+      "id": "snap-20261219-011346",
+      "label": "pre-dec-2026-blog-series",
+      "createdAt": "2026-12-19T01:13:46.305Z",
+      "filesCount": 41,
+      "files": [
+        "BRAIN.md",
+        "AGENTS.md",
+        ".cursorrules",
+        "index.html",
+        "package.json",
+        "vite.config.js",
+        "vercel.json",
+        "src/App.jsx",
+        "src/components/AdminDashboardView.jsx",
+        "src/components/AiSeoDashboardShowcase.jsx",
+        "src/components/BlogView.jsx",
+        "src/components/BodyCtaContactCard.jsx",
+        "src/components/ContactModal.jsx",
+        "src/components/LegendsWall.jsx",
+        "src/components/MobileMore.jsx",
+        "src/components/SeoPageIntro.jsx",
+        "src/components/SeoSiteTreeAuthority.jsx",
+        "src/components/Since1999Section.jsx",
+        "src/components/SiteBrainAdminTab.jsx",
+        "src/components/SmartLogo.jsx",
+        "src/components/SpiralHero.jsx",
+        "src/components/VideoLightboxModal.jsx",
+        "src/components/VideoProductionView.jsx",
+        "src/components/WebCreationView.jsx",
+        "src/components/WebsiteAiGraderCard.jsx",
+        "src/components/WiredOrbChatbot.jsx",
+        "src/components/WorkScreeningRoom.jsx",
+        "src/components/YellowFooter.jsx",
+        "src/data/blogPosts.js",
+        "src/data/seoPages.js",
+        "src/data/wiredData.js",
+        "src/main.jsx",
+        "src/styles.css",
+        "src/utils/telemetry.js",
+        "src/utils/useIsMobile.js",
+        "src/utils/websiteDiagnostic.js",
+        "src/utils/wired64Brain.js",
+        "scripts/brain-snapshot.mjs",
+        "scripts/build-brain.mjs",
+        "scripts/prerender.mjs",
+        "scripts/test-wired64.mjs"
+      ]
+    },
     {
       "id": "snap-20261029-061031",
       "label": "pre-final-seo-geo-polish",
@@ -997,6 +1078,11 @@
   ],
   "recentCommits": [
     {
+      "hash": "993313d",
+      "date": "2026-10-31",
+      "subject": "Update Video Production page headline to VIDEO PRODUCTION FOR LEGENDS"
+    },
+    {
       "hash": "d0809fc",
       "date": "2026-10-29",
       "subject": "Center .subview-hero-lead and .subview-section-head on AI Web & SEO page"
@@ -1065,11 +1151,6 @@
       "hash": "317a1d9",
       "date": "2026-10-28",
       "subject": "Lighten Team Vision home card: softer metric labels, screen labels and lightbox titles"
-    },
-    {
-      "hash": "26feac9",
-      "date": "2026-10-28",
-      "subject": "Declutter home: single slim Recent Work section (7 elements/card, 2 buttons), plain-English labels, linked service cards, one-line city links, short Since 1999 copy; move live dashboard demo to /web-design/; Team Vision kept low-key; drop self-scored grader preset"
     }
   ]
 }

@@ -32,53 +32,53 @@ export const BLOG_POSTS = [
   {
     slug: 'happy-holidays-2026-thank-you-wired-digital',
     draft: false,
-    title: 'Happy Holidays & Thank You to Our Clients | Wired Digital',
+    title: 'Happy Holidays from Bristol, VA/TN | Wired Digital',
     description:
-      'A holiday thank you from Rob Neilson at Wired Digital—grateful for every client since 1999 and our 2026 partners Fast Track, Team Vision and App4That.',
+      'Holiday thank you from Rob Neilson in Bristol, VA/TN—grateful for Tri-Cities & music clients since 1999 and 2026 partners Fast Track, Vision & App4That.',
     h1: 'Happy Holidays from Wired Digital — Thank You to Every Client Since 1999 & Our 2026 Partners',
     datePublished: '2026-12-22',
     dateModified: '2026-12-22',
     readMinutes: 4,
     cover: '/blog-holiday-thank-you-2026.jpg',
-    coverAlt: 'Snowy winter evening over Appalachian mountains and glowing golden holiday lights on a historic downtown main street',
-    tags: ['Holidays', 'Community', 'Bristol VA/TN', '2026'],
+    coverAlt: 'Snowy winter evening over Appalachian mountains and glowing golden holiday lights on a historic downtown main street in Bristol',
+    tags: ['Holidays', 'Bristol VA/TN', 'Tri-Cities', 'Community', '2026'],
     related: ['city-bristol', 'case-fasttrack', 'case-teamvision', 'case-ringgerlaw'],
     blocks: [
       {
         type: 'p',
-        text: 'As 2026 winds down here in **Bristol, VA/TN**, I wanted to pause the code, step away from the editing timeline for a minute, and simply say **thank you**.'
+        text: 'As 2026 winds down here in **[Bristol, VA/TN](/bristol-tn-va-web-design/)**, I wanted to pause the code, step away from the editing timeline for a minute, and simply say **thank you**.'
       },
       {
         type: 'p',
-        text: 'When I started Wired Digital back in **1999**, I had no idea how many incredible business owners, record labels, artists, and neighbors I would get to build alongside over the next 27 years. Whether you trusted me with your very first website two decades ago in Jackson, TN, sent us footage for a music video or lyric video sometime since **2015**, or sat down with me here in the Tri-Cities since we made **Bristol home in 2022**—every single project, phone call, and referral means more than I can put into words.'
+        text: 'When I started Wired Digital back in **1999**, I had no idea how many incredible business owners, record labels, artists, and neighbors I would get to build alongside over the next 27 years. Whether you trusted me with your very first website two decades ago in Jackson, TN, sent us footage for a music video or lyric video sometime since **2015**, or sat down with me across **Bristol, [Johnson City](/johnson-city-tn-web-design/), [Kingsport](/kingsport-tn-web-design/), and [Abingdon](/abingdon-va-web-design/)** since we made Bristol home in **2022**—every single project, phone call, and referral means more than I can put into words.'
       },
       {
         type: 'callout',
-        text: '**From our studio to your home and business:** Wishing you, your families, and your teams a peaceful Christmas, a joyful holiday season, and an unforgettable 2027.'
+        text: '**From our Bristol studio to your home and business:** Wishing everyone across the Tri-Cities, Southwest Virginia, West Tennessee, and the music community a peaceful Christmas, a joyful holiday season, and an unforgettable 2027.'
       },
       { type: 'h2', text: 'A Special Thank You to Our 2026 Clients & Partners' },
       {
         type: 'p',
-        text: '2026 was a milestone year for Wired Digital—not because of buzzwords, but because of the real people and businesses who trusted us to build real tools that work every single day:'
+        text: '2026 was a milestone year for Wired Digital—not because of buzzwords, but because of the real people and local businesses who trusted us to build real tools that work every single day:'
       },
       {
         type: 'ul',
         items: [
-          '**Fast Track Automotive (Bristol, TN):** Thank you for trusting us with your Volunteer Parkway dealership website and custom live admin dashboard. Seeing real local shoppers browse, click, and submit credit applications in real time has been one of the highlights of our year ([read the 30-day case study](/blog/fast-track-automotive-first-30-days/)).',
-          '**Team Vision LLC (Downtown Bristol):** Thank you for partnering with us on your website modernization and 24/7 AI tenant assistant here in downtown Bristol. It is always a privilege working with local folks investing right here in our community ([view the project](/work/team-vision/)).',
+          '**Fast Track Automotive (2528 Volunteer Pkwy, Bristol, TN):** Thank you for trusting us with your dealership website and custom live admin dashboard. Seeing local Tri-Cities shoppers browse, click, and submit credit applications in real time has been one of the highlights of our year ([read the 30-day case study](/blog/fast-track-automotive-first-30-days/)).',
+          '**Team Vision LLC (Downtown Bristol):** Thank you for partnering with us on your website modernization and 24/7 AI tenant assistant here along State Street and downtown Bristol. It is always a privilege working with local folks investing right here in our community ([view the project](/work/team-vision/)).',
           '**App4That Holdings (Bristol, TN):** Grateful to partner together right here in Bristol building native iOS and cloud-AI software—and even more excited for everything we are shipping together in 2027.',
           '**Ringger Law (Jackson, TN):** Working with hometown folks in West Tennessee where Wired Digital got its start in 1999 is always special. Thank you for trusting us with your web platform, 24/7 AI intake triage, and attorney CRM ([view the project](/work/ringger-law/)).',
           '**Our Music Industry Partners & Artists:** Thank you to Primary Wave, every label, manager, and artist who kept our 4K music video and lyric video suite rolling all year long.'
         ]
       },
-      { type: 'h2', text: 'Looking Ahead to 2027' },
+      { type: 'h2', text: 'Looking Ahead to 2027 in the Tri-Cities' },
       {
         type: 'p',
-        text: 'Technology moves faster every year—from sub-second custom websites and live owner dashboards to 24/7 AI assistants and Generative SEO (GEO). One thing will never change at Wired Digital: **no middlemen, no account managers, and no bloat—you work directly with me from start to finish.**'
+        text: 'Technology moves faster every year—from sub-second custom websites and live owner dashboards to 24/7 AI assistants and [Generative SEO (GEO)](/blog/generative-seo-geo-tri-cities/). One thing will never change at Wired Digital: **no middlemen, no account managers, and no bloat—you work directly with me from start to finish.**'
       },
       {
         type: 'p',
-        text: 'Thank you again for being part of the Wired Digital story for 27 years and counting. Have a warm, safe, and happy holiday season—and whenever you are ready to build something great in 2027, you know where to reach me at **731-616-5121**.'
+        text: 'Thank you again for being part of the Wired Digital story for 27 years and counting. Have a warm, safe, and happy holiday season—and whenever you are ready to build something great in 2027 across Bristol, Johnson City, Kingsport, Abingdon, Elizabethton, or Jonesborough, you know where to reach me at **731-616-5121**.'
       },
       {
         type: 'p',
@@ -87,12 +87,12 @@ export const BLOG_POSTS = [
     ],
     faqs: [
       {
-        q: 'Is Wired Digital taking on new projects for early 2027?',
-        a: 'Yes. We are booking website redesigns, 24/7 AI chatbots, custom live dashboards and remote music video edits for Q1 2027. Call or text Rob directly at 731-616-5121 to grab a spot.'
+        q: 'Is Wired Digital taking on new Tri-Cities web design projects for early 2027?',
+        a: 'Yes. We are booking website redesigns, 24/7 AI chatbots, custom live dashboards and remote music video edits for Q1 2027 across Bristol, Johnson City, Kingsport and Abingdon. Call or text Rob directly at 731-616-5121 to grab a spot.'
       },
       {
-        q: 'How does Wired Digital work with local Tri-Cities businesses?',
-        a: 'We are based right in Bristol, VA/TN and work directly with business owners across Bristol, Johnson City, Kingsport and Abingdon—flat-rate pricing, zero mandatory monthly retainers, and direct communication with Rob from kickoff to launch.'
+        q: 'How does Wired Digital work with local Bristol, Johnson City, Kingsport and Abingdon businesses?',
+        a: 'We are based right in Bristol, VA/TN and meet in person or by video across the Tri-Cities and Southwest Virginia—flat-rate pricing, zero mandatory monthly retainers, and direct communication with Rob from kickoff to launch.'
       }
     ]
   },
@@ -101,30 +101,30 @@ export const BLOG_POSTS = [
   {
     slug: 'why-slow-template-websites-lose-leads',
     draft: false,
-    title: 'Why Slow Template Websites Quietly Cost Local Leads',
+    title: 'Why Slow Websites Lose Tri-Cities Leads | Wired Digital',
     description:
-      'How 4-second WordPress and Wix template bloat hurts Google rankings, mobile buyers and AI search visibility—and what modern custom web tech fixes.',
-    h1: 'Why Slow Legacy Template Websites Are Quietly Costing Local Businesses Leads',
+      'How 4-second WordPress and Wix templates lose Bristol, Johnson City, Kingsport and Abingdon mobile buyers—and how sub-second custom builds fix it.',
+    h1: 'Why Slow Legacy Template Websites Are Quietly Costing Tri-Cities Businesses Leads',
     datePublished: '2026-12-09',
     dateModified: '2026-12-09',
     readMinutes: 5,
     cover: '/blog-web-speed-modernization.jpg',
-    coverAlt: 'Slow legacy blocks transforming into a fast modern frosted-glass phone and browser illustration for Wired Digital',
-    tags: ['Web Performance', 'Website Redesign', 'Technology', 'Tri-Cities'],
+    coverAlt: 'Slow legacy blocks transforming into a fast modern frosted-glass phone and browser illustration for Wired Digital in Bristol TN',
+    tags: ['Web Performance', 'Website Redesign', 'Tri-Cities', 'Bristol TN', 'Kingsport TN'],
     related: ['view-web-design', 'city-bristol', 'city-kingsport', 'city-abingdon'],
     blocks: [
       {
         type: 'p',
-        text: 'Most business owners judge their own website on a fast office computer over office Wi-Fi. Your customers rarely see it that way. Across the Tri-Cities, **roughly 70% of local buyers** visit your site on a phone—often on cellular signal in a parking lot, on Volunteer Parkway, or from their couch at night. If your site takes four or five seconds to load, half of those buyers tap the back button before they ever see your phone number.'
+        text: 'Most business owners judge their own website on a fast office computer over office Wi-Fi. Your customers rarely see it that way. Across **[Bristol](/bristol-tn-va-web-design/), [Johnson City](/johnson-city-tn-web-design/), [Kingsport](/kingsport-tn-web-design/) and [Abingdon](/abingdon-va-web-design/)**, **roughly 70% of local buyers** visit your site on a phone—often on cellular signal along Volunteer Parkway, Fort Henry Drive, State of Franklin, or Main Street. If your site takes four or five seconds to load, half of those buyers tap the back button before they ever see your phone number.'
       },
       {
         type: 'callout',
-        text: '**Short answer:** Heavy WordPress page builders and drag-and-drop templates load dozens of scripts and plugins on every tap. Replacing that bloat with a hand-built, edge-cached site drops load times to **under one second**, improves Google Core Web Vitals, and stops silent mobile bounce-offs.'
+        text: '**Short answer:** Heavy WordPress page builders and drag-and-drop templates load dozens of scripts and plugins on every tap. Replacing that bloat with a hand-built, edge-cached site drops load times to **under one second**, improves Google Core Web Vitals, and stops silent mobile bounce-offs across the Tri-Cities.'
       },
-      { type: 'h2', text: 'What actually slows down older websites' },
+      { type: 'h2', text: 'What actually slows down older Tri-Cities websites' },
       {
         type: 'p',
-        text: 'Even a site that looks "modern" on desktop can be crawling underneath. When we audit local business websites in **Bristol, Johnson City, Kingsport and Abingdon**, the same culprits show up almost every time:'
+        text: 'Even a site that looks "modern" on desktop can be crawling underneath. When we audit local business websites in **Bristol TN/VA, Johnson City, Kingsport, Elizabethton, Jonesborough and Washington County, VA**, the same culprits show up almost every time:'
       },
       {
         type: 'ol',
@@ -147,10 +147,10 @@ export const BLOG_POSTS = [
           ['Monthly cost', 'Often $50–$150/mo agency retainer', 'Flat-rate build, zero mandatory retainer']
         ]
       },
-      { type: 'h2', text: 'Speed is also a ranking and AI-search signal' },
+      { type: 'h2', text: 'Speed is also a local Google Map Pack and AI-search signal' },
       {
         type: 'p',
-        text: 'Google measures real-world mobile speed through **Core Web Vitals** (especially Largest Contentful Paint—how fast your main content appears on screen). Faster sites earn better engagement, lower bounce rates, and cleaner crawl efficiency from both Googlebot and AI crawlers.'
+        text: 'Google measures real-world mobile speed through **Core Web Vitals** (especially Largest Contentful Paint—how fast your main content appears on screen). In competitive Tri-Cities searches—contractors in Kingsport, medical practices in Johnson City, hospitality in Abingdon, or dealerships in Bristol—faster sites earn better engagement, lower bounce rates, and cleaner crawl efficiency from both Googlebot and AI crawlers.'
       },
       {
         type: 'p',
@@ -168,16 +168,16 @@ export const BLOG_POSTS = [
     ],
     faqs: [
       {
-        q: 'Will rebuilding my WordPress or Wix site hurt my current Google rankings?',
-        a: 'No—when done properly, it improves them. We audit your top-performing pages, preserve the content that works, and put permanent 301 redirects in place from old URLs to new ones so search equity transfers cleanly.'
+        q: 'Will rebuilding my WordPress or Wix site hurt my Tri-Cities Google rankings?',
+        a: 'No—when done properly, it improves them. We audit your top-performing pages, preserve the local content that works, and put permanent 301 redirects in place from old URLs to new ones so search equity transfers cleanly.'
       },
       {
-        q: 'How fast should a local business website load on a phone?',
-        a: 'Ideally in under 1.5 seconds—and modern static/edge-hosted builds routinely paint the first screen in well under 1 second, even on cellular connections.'
+        q: 'How fast should a local Bristol or Johnson City business website load on a phone?',
+        a: 'Ideally in under 1.5 seconds—and modern static/edge-hosted builds routinely paint the first screen in well under 1 second, even on cellular connections around the Tri-Cities.'
       },
       {
-        q: 'How much does a full website modernization cost?',
-        a: 'Most small and mid-size local business redesigns run $1,850 to $3,500 flat-rate, or $3,500 to $6,500 if you add a 24/7 custom-trained AI chatbot and dedicated city landing pages.'
+        q: 'How much does a full website modernization cost in the Tri-Cities?',
+        a: 'Most small and mid-size local business redesigns in Bristol, Johnson City, Kingsport and Abingdon run $1,850 to $3,500 flat-rate, or $3,500 to $6,500 if you add a 24/7 custom-trained AI chatbot and dedicated city landing pages.'
       }
     ]
   },
@@ -186,35 +186,35 @@ export const BLOG_POSTS = [
   {
     slug: 'ai-advancements-local-business-2026',
     draft: false,
-    title: '2026 AI Advancements That Actually Help Local Business',
+    title: '2026 AI Tools for Tri-Cities Businesses | Wired Digital',
     description:
-      'A straight look at the 2026 AI breakthroughs actually paying off for small and mid-size businesses—custom AI assistants, live dashboards and speed.',
-    h1: '2026 AI Advancements That Actually Help Local Businesses (Without the Hype)',
+      'Practical 2026 AI breakthroughs for Bristol, Johnson City, Kingsport and Abingdon businesses: 24/7 AI chatbots, live dashboards and faster sites.',
+    h1: '2026 AI Advancements That Actually Help Tri-Cities Businesses (Without the Hype)',
     datePublished: '2026-11-26',
     dateModified: '2026-11-26',
     readMinutes: 6,
     cover: '/blog-ai-advancements-2026.jpg',
-    coverAlt: 'Dark glass AI core connecting to frosted glass dashboard and assistant widgets for Wired Digital',
-    tags: ['AI', 'Technology', 'Automation', 'Small Business'],
-    related: ['view-ai-chatbots', 'view-custom-dashboards', 'view-web-design', 'city-bristol'],
+    coverAlt: 'Dark glass AI core connecting to frosted glass dashboard and assistant widgets for Tri-Cities businesses by Wired Digital',
+    tags: ['AI', 'AI Chatbots', 'Tri-Cities', 'Bristol TN/VA', 'Johnson City TN'],
+    related: ['view-ai-chatbots', 'view-custom-dashboards', 'city-bristol', 'city-johnson-city'],
     blocks: [
       {
         type: 'p',
-        text: 'If you listen to tech headlines, AI is either about to run your entire company overnight or it is a passing fad. Neither is true. Building custom websites, apps, chatbots and dashboards in **Bristol and across the Tri-Cities** every day gives you a clear view of what actually works right now—and what is still just noise.'
+        text: 'If you listen to tech headlines, AI is either about to run your entire company overnight or it is a passing fad. Neither is true. Building custom websites, apps, chatbots and dashboards in **[Bristol](/bristol-tn-va-web-design/)** and across **[Johnson City](/johnson-city-tn-web-design/), [Kingsport](/kingsport-tn-web-design/) and [Abingdon](/abingdon-va-web-design/)** every day gives you a clear view of what actually works right now—and what is still just noise.'
       },
       {
         type: 'callout',
-        text: '**Short answer:** The biggest AI shift in 2026 is not gimmicky auto-generated content. It is **focused, custom-trained tools**—24/7 assistants that know your exact business, live owner dashboards that surface real buyer intent, and faster custom software that small businesses could never afford a few years ago.'
+        text: '**Short answer:** The biggest AI shift in 2026 for Tri-Cities businesses is not gimmicky auto-generated content. It is **focused, custom-trained tools**—24/7 assistants that know your exact business, live owner dashboards that surface real buyer intent, and faster custom software that local businesses could never afford a few years ago.'
       },
       { type: 'h2', text: '1. Custom-trained 24/7 AI assistants (not generic chat bubbles)' },
       {
         type: 'p',
-        text: 'Early website chatbots were painful to use. They gave robotic answers, got stuck in loops, and frustrated customers into leaving. In 2026, lightweight AI assistants trained specifically on your services, inventory, pricing rules and FAQs are a completely different animal:'
+        text: 'Early website chatbots were painful to use. They gave robotic answers, got stuck in loops, and frustrated customers into leaving. In 2026, lightweight AI assistants trained specifically on your services, inventory, pricing rules and FAQs are a completely different animal for local contractors, medical practices along State of Franklin, dealerships on Volunteer Parkway, and downtown offices:'
       },
       {
         type: 'ul',
         items: [
-          '**They answer real questions at 10:30 PM on a Sunday** when your office is closed—whether someone is checking commercial space availability, asking about urgent legal deadlines, or getting a quick estimate range.',
+          '**They answer real questions at 10:30 PM on a Sunday** when your office is closed—whether someone is checking commercial space availability in downtown Bristol, asking about urgent legal deadlines, or getting a quick estimate range.',
           '**They stay on-rails.** A well-built assistant is restricted to your verified business facts so it never invents policies or prices.',
           '**They capture warm leads cleanly.** Instead of forcing a visitor through a 12-field form, the assistant answers two or three questions naturally and texts or emails you their name, number and full conversation transcript.'
         ]
@@ -232,15 +232,15 @@ export const BLOG_POSTS = [
           '**Native mobile and cloud-AI apps** built around real family or business needs—like the work we do alongside our Bristol partner studio, App4That Holdings.'
         ]
       },
-      { type: 'h2', text: '3. AI-powered search discovery (GEO)' },
+      { type: 'h2', text: '3. AI-powered local search discovery (GEO)' },
       {
         type: 'p',
-        text: 'Buyers are no longer just typing two keywords into Google—they are having full conversations with Google AI Overviews, ChatGPT, Gemini and Perplexity. Businesses that organize their websites with clean static HTML, structured Schema.org data, clear pricing and an /llms.txt file are showing up as the recommended local choice while older template sites disappear from view. We broke down the full playbook in our [Generative SEO (GEO) guide](/blog/generative-seo-geo-tri-cities/).'
+        text: 'Tri-Cities buyers are no longer just typing two keywords into Google—they are having full conversations with Google AI Overviews, ChatGPT, Gemini and Perplexity. Local businesses in Bristol, Johnson City, Kingsport and Abingdon that organize their websites with clean static HTML, structured Schema.org data, clear pricing and an /llms.txt file are showing up as the recommended local choice while older template sites disappear from view. We broke down the full playbook in our [Generative SEO (GEO) guide](/blog/generative-seo-geo-tri-cities/).'
       },
       { type: 'h2', text: 'What is still mostly hype (skip these)' },
       {
         type: 'p',
-        text: 'Not everything stamped "AI" is worth your money. In 2026, we still tell clients to skip:'
+        text: 'Not everything stamped "AI" is worth your money. In 2026, we still tell Tri-Cities clients to skip:'
       },
       {
         type: 'table',
@@ -258,20 +258,20 @@ export const BLOG_POSTS = [
       },
       {
         type: 'p',
-        text: 'Want to talk through what actually makes sense for your business—without a sales pitch? Check out our [24/7 AI Chatbots](/ai-chatbots/) and [Custom Dashboards](/custom-dashboards/) pages, or call or text Rob directly at **731-616-5121**.'
+        text: 'Want to talk through what actually makes sense for your Bristol, Johnson City, Kingsport or Abingdon business—without a sales pitch? Check out our [24/7 AI Chatbots](/ai-chatbots/) and [Custom Dashboards](/custom-dashboards/) pages, or call or text Rob directly at **731-616-5121**.'
       }
     ],
     faqs: [
       {
-        q: 'Are AI chatbots worth it for a local service business?',
-        a: 'Yes—when trained on your exact services, pricing rules and service areas. Most local businesses miss leads after 5 PM and on weekends; a focused 24/7 assistant answers common questions immediately and sends qualified leads straight to your phone.'
+        q: 'Are AI chatbots worth it for a Tri-Cities service business?',
+        a: 'Yes—when trained on your exact services, pricing rules and service areas across Bristol, Johnson City, Kingsport and Abingdon. Most local businesses miss leads after 5 PM and on weekends; a focused 24/7 assistant answers common questions immediately and sends qualified leads straight to your phone.'
       },
       {
         q: 'Will an AI assistant make up wrong answers about my business?',
         a: 'Not when built properly. We restrict each assistant to your verified business facts and set clear handoff rules so unusual questions go straight to you.'
       },
       {
-        q: 'How much does it cost to add a custom AI assistant or dashboard?',
+        q: 'How much does it cost to add a custom AI assistant or dashboard in Bristol or Johnson City?',
         a: 'A growth website with a 24/7 custom-trained AI chatbot typically runs $3,500 to $6,500 flat-rate, and custom platforms with a live admin dashboard typically run $5,500 to $12,000+ flat-rate with zero mandatory monthly retainers.'
       }
     ]
@@ -281,25 +281,25 @@ export const BLOG_POSTS = [
   {
     slug: 'generative-seo-geo-tri-cities',
     draft: false,
-    title: 'What Is Generative SEO (GEO) for Local Businesses?',
+    title: 'Generative SEO (GEO) for Tri-Cities Businesses | Wired',
     description:
-      'How Google AI Overviews, ChatGPT and Perplexity recommend local businesses in Bristol, Johnson City, Kingsport and Abingdon—and how to get cited.',
+      'How Google AI Overviews, ChatGPT and Perplexity recommend Bristol, Johnson City, Kingsport and Abingdon businesses—and how to get cited first.',
     h1: 'What Is Generative SEO (GEO) — And Why Tri-Cities Businesses Need It',
     datePublished: '2026-11-12',
     dateModified: '2026-11-12',
     readMinutes: 6,
     cover: '/blog-geo-ai-search.jpg',
-    coverAlt: 'Generative SEO and AI search data pathways illustration for Wired Digital',
-    tags: ['GEO', 'AI Search', 'Local SEO', 'Tri-Cities'],
+    coverAlt: 'Generative SEO and AI search data pathways over Appalachian mountains for Tri-Cities businesses by Wired Digital',
+    tags: ['GEO', 'AI Search', 'Local SEO', 'Tri-Cities', 'Bristol TN/VA'],
     related: ['view-web-design', 'view-full-service-marketing', 'city-bristol', 'city-johnson-city'],
     blocks: [
       {
         type: 'p',
-        text: 'For twenty years, getting found online meant one thing: showing up in Google\'s ten blue links. Today, a growing share of local buyers in **Bristol, Johnson City, Kingsport and Abingdon** never scroll through ten links at all. They ask Google AI Overviews, ChatGPT, Perplexity or Siri a direct question like "who builds custom websites in Bristol TN?" or "best pre-owned car dealer on Volunteer Parkway"—and call whoever the AI recommends first.'
+        text: 'For twenty years, getting found online meant one thing: showing up in Google\'s ten blue links. Today, a growing share of local buyers in **[Bristol, TN & VA](/bristol-tn-va-web-design/), [Johnson City](/johnson-city-tn-web-design/), [Kingsport](/kingsport-tn-web-design/) and [Abingdon, VA](/abingdon-va-web-design/)** never scroll through ten links at all. They ask Google AI Overviews, ChatGPT, Perplexity or Siri a direct question like "who builds custom websites in Bristol TN?" or "best pre-owned car dealer on Volunteer Parkway"—and call whoever the AI recommends first.'
       },
       {
         type: 'callout',
-        text: '**Short answer:** **Generative Engine Optimization (GEO)** is the practice of structuring your website, data and business reputation so AI assistants can verify who you are, understand what you do, and confidently recommend you by name.'
+        text: '**Short answer:** **Generative Engine Optimization (GEO)** is the practice of structuring your website, data and local Tri-Cities business reputation so AI assistants can verify who you are, understand what you do, and confidently recommend you by name.'
       },
       { type: 'h2', text: 'How AI search is different from old-school SEO' },
       {
@@ -320,7 +320,7 @@ export const BLOG_POSTS = [
         type: 'p',
         text: 'If an AI crawler lands on a slow template website full of vague marketing buzzwords and zero structured data, it cannot verify your services, your cities or your track record—so it skips you and recommends a competitor whose site gives clear answers.'
       },
-      { type: 'h2', text: 'The 5 building blocks of a GEO-ready local website' },
+      { type: 'h2', text: 'The 5 building blocks of a GEO-ready Tri-Cities website' },
       {
         type: 'p',
         text: 'When we build or modernize a site at Wired Digital, GEO is baked into the foundation—not bolted on later as an expensive add-on:'
@@ -329,21 +329,21 @@ export const BLOG_POSTS = [
         type: 'ol',
         items: [
           '**Clean, crawlable HTML for AI bots.** Many modern JavaScript sites look blank to AI crawlers like OAI-SearchBot, GPTBot, PerplexityBot and ClaudeBot. Prerendering every service, city and case-study page as fast static HTML ensures every crawler reads 100% of your content on the first pass.',
-          '**A connected Schema.org JSON-LD entity graph.** Behind the scenes, structured data explicitly tells search and AI engines your legal name, founder, founding year, phone number, exact service areas (ZIP codes and cities), Google Business Profile map link, and live work examples.',
+          '**A connected Schema.org JSON-LD entity graph.** Behind the scenes, structured data explicitly tells search and AI engines your legal name, founder, founding year, phone number, exact service areas (Bristol 37620/24201, Johnson City 37601, Kingsport 37660, Abingdon 24210, Elizabethton and Jonesborough), Google Business Profile map link, and live work examples.',
           '**A dedicated /llms.txt manifest.** Think of /llms.txt as a clean executive summary written specifically for AI models—laying out your core services, transparent pricing, real client results and direct contact info in one structured file.',
           '**Straight answers and FAQ blocks.** People talk to AI in full questions. Publishing clear pricing ranges, turnaround times and real answers (like our [Tri-Cities website pricing guide](/blog/website-cost-tri-cities/)) gives AI engines exact facts they can quote verbatim.',
           '**Consistency everywhere your business appears.** Your website, Google Business Profile, social channels and local directories should agree on your exact name, phone number, cities served and core services.'
         ]
       },
-      { type: 'h2', text: 'Does GEO replace Google SEO?' },
+      { type: 'h2', text: 'Does GEO replace Google SEO in Bristol, Johnson City & Kingsport?' },
       {
         type: 'p',
-        text: 'No—they reinforce each other. Google still drives the majority of local phone calls, especially through the Google Map Pack. The good news is that the exact same engineering that earns AI citations—fast mobile load speeds, clean city and service pages, real local case studies and structured schema—also pushes you higher in classic Google Search.'
+        text: 'No—they reinforce each other. Google still drives the majority of local phone calls across Northeast Tennessee and Southwest Virginia, especially through the Google Map Pack. The good news is that the exact same engineering that earns AI citations—fast mobile load speeds, clean city and service pages, real local case studies and structured schema—also pushes you higher in classic Google Search.'
       },
       { type: 'h2', text: 'How to tell if your current website is invisible to AI' },
       {
         type: 'p',
-        text: 'Try this 30-second test today: open ChatGPT, Perplexity and Google on your phone and ask for the best provider of your main service in your city. If your business does not show up—or if the AI gets your services, hours or location wrong—your website is not feeding search engines the structured signals they look for.'
+        text: 'Try this 30-second test today: open ChatGPT, Perplexity and Google on your phone and ask for the best provider of your main service in Bristol, Johnson City, Kingsport or Abingdon. If your business does not show up—or if the AI gets your services, hours or location wrong—your website is not feeding search engines the structured signals they look for.'
       },
       {
         type: 'p',
@@ -352,12 +352,12 @@ export const BLOG_POSTS = [
     ],
     faqs: [
       {
-        q: 'What is the difference between SEO and GEO?',
-        a: 'SEO helps your website rank in traditional search engine results like Google links and the Map Pack. GEO (Generative Engine Optimization) structures your site and business data so AI platforms like Google AI Overviews, ChatGPT and Perplexity can accurately cite and recommend your business.'
+        q: 'What is the difference between Local SEO and GEO?',
+        a: 'Local SEO helps your website rank in traditional Google search results and the local Map Pack. GEO (Generative Engine Optimization) structures your site and business data so AI platforms like Google AI Overviews, ChatGPT and Perplexity can accurately cite and recommend your business.'
       },
       {
-        q: 'Do small businesses in the Tri-Cities really need GEO yet?',
-        a: 'Yes. Local buyers are already using AI Overviews at the top of Google and asking ChatGPT for local recommendations. Getting your site structured now gives you a major head start while most local competitors are still running unoptimized template sites.'
+        q: 'Do small businesses in Bristol, Johnson City, Kingsport and Abingdon really need GEO yet?',
+        a: 'Yes. Local buyers across the Tri-Cities are already using AI Overviews at the top of Google and asking ChatGPT for local recommendations. Getting your site structured now gives you a major head start while most local competitors are still running unoptimized template sites.'
       },
       {
         q: 'What is an llms.txt file?',

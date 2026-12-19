@@ -310,6 +310,26 @@ function buildBlogPostJsonLd(post) {
       dateModified: post.dateModified || post.datePublished,
       inLanguage: 'en-US',
       keywords: post.tags.join(', '),
+      contentLocation: {
+        '@type': 'Place',
+        name: 'Bristol, TN / VA (Tri-Cities)',
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Bristol',
+          addressRegion: 'TN',
+          postalCode: '37620',
+          addressCountry: 'US'
+        }
+      },
+      spatialCoverage: [
+        { '@type': 'City', name: 'Bristol, TN' },
+        { '@type': 'City', name: 'Bristol, VA' },
+        { '@type': 'City', name: 'Johnson City, TN' },
+        { '@type': 'City', name: 'Kingsport, TN' },
+        { '@type': 'City', name: 'Abingdon, VA' },
+        { '@type': 'City', name: 'Elizabethton, TN' },
+        { '@type': 'City', name: 'Jonesborough, TN' }
+      ],
       author: {
         '@type': 'Person',
         '@id': `${SITE_BASE}/#founder`,

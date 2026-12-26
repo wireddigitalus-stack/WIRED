@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-19T01:38:47.018Z",
+  "generatedAt": "2026-12-26T15:50:22.753Z",
   "masterDocPath": "BRAIN.md",
   "healthStatus": {
     "overall": "HEALTHY",
@@ -597,8 +597,8 @@
       {
         "file": "src/components/HolidayAtmosphere.jsx",
         "name": "HolidayAtmosphere.jsx",
-        "lines": 241,
-        "sizeKb": 8.8
+        "lines": 513,
+        "sizeKb": 17.5
       },
       {
         "file": "src/components/LegendsWall.jsx",
@@ -747,8 +747,8 @@
       {
         "file": "src/styles.css",
         "name": "styles.css",
-        "lines": 13424,
-        "sizeKb": 263.2
+        "lines": 13781,
+        "sizeKb": 271.2
       }
     ]
   },
@@ -1084,6 +1084,11 @@
   ],
   "recentCommits": [
     {
+      "hash": "105d464",
+      "date": "2026-12-18",
+      "subject": "Rotate owner admin dashboard PIN hash"
+    },
+    {
       "hash": "d1b4f40",
       "date": "2026-12-18",
       "subject": "Add luxury lazy-loaded Edison holiday lights and GPU falling snow to Home front page"
@@ -1152,11 +1157,6 @@
       "hash": "e342c1b",
       "date": "2026-10-28",
       "subject": "Add Site Brain knowledge tree, Guardrail Doctor CLI, snapshot rollback, and /#admin Safe Editor tab"
-    },
-    {
-      "hash": "d42fd2c",
-      "date": "2026-10-28",
-      "subject": "Mobile speed optimization: code-split below-fold & chatbot, responsive -sm case study images, lazy YouTube/SmartLogo gates, and poster/favicon compression"
     }
   ]
 }

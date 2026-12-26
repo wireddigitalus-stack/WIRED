@@ -551,9 +551,12 @@ a {
   z-index: 4;
   width: 100%;
   max-width: 980px;
-  padding: 20px 24px;
+  padding: 24px 24px 20px;
   display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
+  gap: 16px;
 }
 
 /* iOS Frosted Glass Stage Capsule floating over the Tim Burton Swirl */
@@ -13359,50 +13362,123 @@ a.mobile-nav-item {
   }
 }
 
-/* ---- Hero Stage Ribbon: Live 2027 EST Countdown & HAPPY 2027 Celebration Pill ---- */
-.wired-ny-stage-ribbon {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 14px;
-  z-index: 18;
-  display: flex;
-  justify-content: center;
-  padding: 0 14px;
-  pointer-events: none;
-  animation: wiredHolidayFadeIn 0.7s ease-out both;
+/* ---- Hero Lockup Morph: WIRED ⚡ DIGITAL <-> HAPPY ⚡ 2027 ---- */
+.hero-title-lockup {
+  position: relative;
 }
 
-.wired-ny-countdown-pill,
-.wired-ny-celebration-pill {
-  pointer-events: auto;
+.hero-base-lockup {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.45s ease;
+}
+
+.hero-title-lockup.is-morph-2027 .hero-base-lockup {
+  opacity: 0;
+  transform: scale(0.92);
+  filter: blur(8px);
+}
+
+.hero-ny-morph-overlay {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(1.12);
+  filter: blur(10px);
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.45s ease;
+}
+
+.hero-title-lockup.is-morph-2027 .hero-ny-morph-overlay {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
+}
+
+.hero-word-ny-white {
+  color: #ffffff;
+  text-shadow:
+    0 2px 0 #050505,
+    4px 6px 0 rgba(5, 5, 5, 0.92),
+    0 0 28px rgba(255, 255, 255, 0.6),
+    0 0 54px rgba(255, 238, 0, 0.35);
+}
+
+.hero-word-ny-yellow {
+  color: #ffee00;
+  text-shadow:
+    0 2px 0 #050505,
+    4px 6px 0 rgba(5, 5, 5, 0.94),
+    0 0 32px rgba(255, 238, 0, 0.78),
+    0 0 64px rgba(255, 238, 0, 0.4);
+}
+
+.hero-bolt-ny {
+  filter: drop-shadow(0 0 18px rgba(255, 238, 0, 0.9));
+}
+
+.ios-hero-glass-Dock.is-ny-morphing {
+  border-color: rgba(255, 238, 0, 0.68);
+  box-shadow:
+    0 26px 68px rgba(0, 0, 0, 0.9),
+    0 0 46px rgba(255, 238, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* ---- Bigger Countdown & Final Settled HAPPY 2027 Card Directly Under Hero Card ---- */
+.hero-seasonal-slot {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  animation: wiredNySlotPopIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.wired-ny-countdown-card {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
   gap: 8px;
-  border-radius: 999px;
-  background: rgba(8, 8, 13, 0.76);
-  backdrop-filter: blur(18px) saturate(180%);
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  padding: 12px 24px 14px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 238, 0, 0.36);
+  background: rgba(8, 8, 13, 0.78);
+  backdrop-filter: blur(18px) saturate(185%);
+  -webkit-backdrop-filter: blur(18px) saturate(185%);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.78),
+    0 0 24px rgba(255, 238, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
   cursor: pointer;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
-.wired-ny-countdown-pill {
-  padding: 6px 14px;
-  border: 1px solid rgba(255, 238, 0, 0.28);
+.wired-ny-countdown-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 238, 0, 0.72);
   box-shadow:
-    0 10px 28px rgba(0, 0, 0, 0.65),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    0 22px 48px rgba(0, 0, 0, 0.86),
+    0 0 32px rgba(255, 238, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.wired-ny-cd-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
-  color: rgba(255, 255, 255, 0.88);
-}
-
-.wired-ny-countdown-pill:hover {
-  transform: translateY(-1px);
-  border-color: rgba(255, 238, 0, 0.62);
-  box-shadow:
-    0 12px 32px rgba(0, 0, 0, 0.78),
-    0 0 18px rgba(255, 238, 0, 0.18);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .wired-ny-countdown-icon {
@@ -13410,60 +13486,87 @@ a.mobile-nav-item {
   flex-shrink: 0;
 }
 
-.wired-ny-cd-label {
-  font-size: 0.66rem;
+.wired-ny-cd-tz {
+  font-size: 0.62rem;
   font-weight: 800;
-  letter-spacing: 0.14em;
-  color: rgba(255, 255, 255, 0.65);
+  letter-spacing: 0.12em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 238, 0, 0.14);
+  border: 1px solid rgba(255, 238, 0, 0.28);
+  color: #ffee00;
 }
 
-.wired-ny-cd-clock {
+.wired-ny-cd-units {
   display: inline-flex;
-  align-items: baseline;
-  gap: 4px;
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  color: #ffee00;
+  align-items: center;
+  gap: 8px;
   font-variant-numeric: tabular-nums;
 }
 
-.wired-ny-cd-clock small {
+.wired-ny-cd-box {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 58px;
+  padding: 7px 10px 6px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.wired-ny-cd-box strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: #ffee00;
+  text-shadow: 0 0 16px rgba(255, 238, 0, 0.35);
+}
+
+.wired-ny-cd-box small {
+  margin-top: 3px;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   font-size: 0.58rem;
   font-weight: 700;
-  color: rgba(255, 238, 0, 0.68);
-  margin-left: 1px;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.58);
 }
 
-.wired-ny-cd-sep {
+.wired-ny-cd-colon {
   font-style: normal;
-  color: rgba(255, 255, 255, 0.35);
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: rgba(255, 238, 0, 0.45);
+  transform: translateY(-6px);
 }
 
-.wired-ny-cd-tz {
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  padding: 2px 6px;
-  border-radius: 999px;
-  background: rgba(255, 238, 0, 0.12);
-  color: rgba(255, 244, 180, 0.9);
-}
-
-/* ---- Animated HAPPY 2027 Liquid-Glass Celebration Pill ---- */
-.wired-ny-celebration-pill {
+/* ---- Final Resting State: Big Shimmering HAPPY 2027 Card (pops into countdown spot) ---- */
+.wired-ny-settled-card {
   position: relative;
   overflow: hidden;
-  padding: 7px 18px;
-  border: 1px solid rgba(255, 238, 0, 0.55);
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 28px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 238, 0, 0.65);
+  background: rgba(8, 8, 13, 0.84);
+  backdrop-filter: blur(20px) saturate(190%);
+  -webkit-backdrop-filter: blur(20px) saturate(190%);
   box-shadow:
-    0 12px 36px rgba(0, 0, 0, 0.78),
-    0 0 26px rgba(255, 238, 0, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
-  animation: wiredNyBadgePop 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+    0 18px 46px rgba(0, 0, 0, 0.84),
+    0 0 34px rgba(255, 238, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  animation: wiredNySettledPop 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
-.wired-ny-celebration-pill::after {
+.wired-ny-settled-card::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -13471,55 +13574,62 @@ a.mobile-nav-item {
     110deg,
     transparent 20%,
     rgba(255, 248, 200, 0.24) 48%,
-    rgba(255, 255, 255, 0.42) 50%,
+    rgba(255, 255, 255, 0.45) 50%,
     rgba(255, 248, 200, 0.18) 54%,
     transparent 80%
   );
-  transform: translateX(-120%);
-  animation: wiredNySheenSweep 4.2s ease-in-out 0.6s infinite;
+  transform: translateX(-130%);
+  animation: wiredNySheenSweep 4s ease-in-out 0.6s infinite;
   pointer-events: none;
 }
 
-.wired-ny-celebration-pill:hover {
-  transform: translateY(-1px) scale(1.015);
+.wired-ny-settled-card:hover {
+  transform: translateY(-2px) scale(1.02);
   border-color: #ffee00;
   box-shadow:
-    0 14px 40px rgba(0, 0, 0, 0.85),
-    0 0 34px rgba(255, 238, 0, 0.36);
+    0 22px 52px rgba(0, 0, 0, 0.9),
+    0 0 42px rgba(255, 238, 0, 0.42);
 }
 
-.wired-ny-kicker {
+.wired-ny-settled-copy {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.wired-ny-settled-kicker {
   font-family: var(--font-display);
-  font-size: 0.74rem;
+  font-size: clamp(0.88rem, 1.35vw, 1.08rem);
   font-weight: 800;
   letter-spacing: 0.18em;
-  color: rgba(255, 255, 255, 0.92);
+  color: #ffffff;
 }
 
-.wired-ny-year-glow {
+.wired-ny-settled-year {
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: clamp(1.45rem, 2.4vw, 1.95rem);
   font-weight: 900;
   letter-spacing: 0.08em;
-  background: linear-gradient(120deg, #fff6b8 0%, #ffee00 42%, #ffffff 55%, #ffd36e 85%, #ffee00 100%);
+  line-height: 1;
+  background: linear-gradient(120deg, #ffffff 0%, #ffee00 40%, #ffffff 55%, #ffee00 100%);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 10px rgba(255, 238, 0, 0.45));
-  animation: wiredNyGoldFlow 3.4s linear infinite;
+  filter: drop-shadow(0 0 14px rgba(255, 238, 0, 0.52));
+  animation: wiredNyGoldFlow 3.2s linear infinite;
 }
 
 .wired-ny-preview-tag {
   font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
-  font-size: 0.56rem;
+  font-size: 0.6rem;
   font-weight: 800;
   letter-spacing: 0.12em;
-  padding: 2px 6px;
+  padding: 3px 8px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.09);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .wired-ny-sparkle-icon {
@@ -13532,10 +13642,25 @@ a.mobile-nav-item {
   animation-delay: -1.2s;
 }
 
-@keyframes wiredNyBadgePop {
+@keyframes wiredNySlotPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes wiredNySettledPop {
   0% {
     opacity: 0;
-    transform: translateY(10px) scale(0.92);
+    transform: translateY(-18px) scale(0.84);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(2px) scale(1.035);
   }
   100% {
     opacity: 1;
@@ -13572,8 +13697,85 @@ a.mobile-nav-item {
   }
 }
 
-/* ---- Celebratory Opening Confetti Burst + Continuous Metallic Foil Cascade ---- */
-.wired-ny-burst-layer,
+/* ---- 360° Center-Stage YELLOW & WHITE Confetti Explosion + Continuous Cascade ---- */
+.wired-ny-explosion-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 48;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.wired-ny-explosion-flash {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 240px;
+  height: 240px;
+  margin-left: -120px;
+  margin-top: -120px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 238, 0, 0.65) 35%,
+    rgba(255, 238, 0, 0) 72%
+  );
+  animation: wiredNyFlashBoom 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes wiredNyFlashBoom {
+  0% {
+    opacity: 0;
+    transform: scale(0.25);
+  }
+  22% {
+    opacity: 0.95;
+    transform: scale(1.65);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.8);
+  }
+}
+
+.wired-ny-explosion-shard {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  border-radius: 1.5px;
+  will-change: transform, opacity;
+  box-shadow: 0 0 10px rgba(255, 238, 0, 0.45);
+  animation: wiredNyRadialBlast var(--exp-dur, 2.2s) cubic-bezier(0.12, 0.78, 0.28, 1) var(--exp-delay, 0s) forwards;
+}
+
+.wired-ny-explosion-shard.shape-diamond,
+.wired-confetti-piece.shape-diamond {
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+@keyframes wiredNyRadialBlast {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate3d(1, 1, 0, 0deg) scale(0.4);
+  }
+  10% {
+    opacity: 1;
+    transform: translate3d(calc(var(--exp-tx) * 0.42), calc(var(--exp-ty-peak) * 0.48), 0)
+      rotate3d(1, 0.7, 0.3, calc(var(--exp-rot) * 0.32)) scale(1.15);
+  }
+  58% {
+    opacity: 0.95;
+    transform: translate3d(calc(var(--exp-tx) * 0.88), var(--exp-ty-peak), 0)
+      rotate3d(0.8, 1, 0.4, calc(var(--exp-rot) * 0.72)) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--exp-tx), var(--exp-ty-end), 0)
+      rotate3d(0.7, 1, 0.5, var(--exp-rot)) scale(0.82);
+  }
+}
+
 .wired-ny-confetti-layer {
   position: fixed;
   inset: 0;
@@ -13583,46 +13785,13 @@ a.mobile-nav-item {
   contain: strict;
 }
 
-.wired-ny-burst-shard {
-  position: absolute;
-  top: 24vh;
-  border-radius: 1.5px;
-  will-change: transform, opacity;
-  box-shadow: 0 0 8px rgba(255, 238, 0, 0.35);
-  animation: wiredNyBurstArc var(--burst-dur, 2.2s) cubic-bezier(0.16, 0.72, 0.32, 1) var(--burst-delay, 0s) forwards;
-}
-
-@keyframes wiredNyBurstArc {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 0, 0) rotate3d(1, 1, 0, 0deg) scale(0.6);
-  }
-  12% {
-    opacity: 1;
-    transform: translate3d(calc(var(--burst-tx) * 0.42), var(--burst-peak-y), 0)
-      rotate3d(1, 0.6, 0.4, calc(var(--burst-rot) * 0.35)) scale(1.05);
-  }
-  72% {
-    opacity: 0.9;
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(var(--burst-tx), var(--burst-end-y), 0)
-      rotate3d(0.7, 1, 0.5, var(--burst-rot)) scale(0.85);
-  }
-}
-
 .wired-confetti-piece {
   position: absolute;
   top: -18px;
   border-radius: 1.5px;
   will-change: transform;
-  box-shadow: 0 0 6px rgba(255, 238, 0, 0.22);
+  box-shadow: 0 0 7px rgba(255, 238, 0, 0.28);
   animation: wiredConfettiFall var(--cf-dur, 8s) linear var(--cf-delay, 0s) infinite;
-}
-
-.wired-confetti-piece.shape-diamond {
-  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
 }
 
 @keyframes wiredConfettiFall {
@@ -13631,14 +13800,14 @@ a.mobile-nav-item {
     opacity: 0;
   }
   8% {
-    opacity: 0.88;
+    opacity: 0.9;
   }
   50% {
     transform: translate3d(var(--cf-sway, 24px), 52vh, 0)
       rotate3d(1, 0.8, 0.4, calc(var(--cf-spin, 540deg) * 0.5));
   }
   90% {
-    opacity: 0.82;
+    opacity: 0.84;
   }
   100% {
     transform: translate3d(calc(var(--cf-sway, 24px) * -0.5), 108vh, 0)
@@ -13722,32 +13891,43 @@ a.mobile-nav-item {
     height: 58px;
   }
   .wired-snowflake.snow-desktop-only,
-  .wired-confetti-piece.confetti-desktop-only {
+  .wired-confetti-piece.confetti-desktop-only,
+  .wired-ny-explosion-shard.confetti-desktop-only {
     display: none;
   }
-  .wired-ny-stage-ribbon {
-    bottom: 6px;
-  }
-  .wired-ny-countdown-pill {
-    padding: 5px 11px;
+  .wired-ny-countdown-card {
+    padding: 10px 14px 11px;
+    border-radius: 18px;
     gap: 6px;
   }
-  .wired-ny-cd-label {
-    font-size: 0.58rem;
-  }
-  .wired-ny-cd-clock {
-    font-size: 0.7rem;
-  }
-  .wired-ny-celebration-pill {
-    padding: 6px 13px;
-    gap: 6px;
-  }
-  .wired-ny-kicker {
-    font-size: 0.64rem;
+  .wired-ny-cd-kicker {
+    font-size: 0.62rem;
     letter-spacing: 0.14em;
   }
-  .wired-ny-year-glow {
-    font-size: 0.9rem;
+  .wired-ny-cd-units {
+    gap: 5px;
+  }
+  .wired-ny-cd-box {
+    min-width: 46px;
+    padding: 5px 7px;
+    border-radius: 10px;
+  }
+  .wired-ny-cd-box strong {
+    font-size: 1.15rem;
+  }
+  .wired-ny-cd-colon {
+    font-size: 1.05rem;
+  }
+  .wired-ny-settled-card {
+    padding: 10px 18px;
+    gap: 9px;
+  }
+  .wired-ny-settled-kicker {
+    font-size: 0.76rem;
+    letter-spacing: 0.14em;
+  }
+  .wired-ny-settled-year {
+    font-size: 1.28rem;
   }
   .wired-holiday-control-dock {
     left: 12px;
@@ -13764,15 +13944,16 @@ a.mobile-nav-item {
   .wired-holiday-bulb-glass,
   .wired-snowflake,
   .wired-confetti-piece,
-  .wired-ny-burst-shard,
-  .wired-ny-celebration-pill::after,
-  .wired-ny-year-glow,
+  .wired-ny-explosion-shard,
+  .wired-ny-explosion-flash,
+  .wired-ny-settled-card::after,
+  .wired-ny-settled-year,
   .wired-ny-sparkle-icon {
     animation: none !important;
   }
   .wired-holiday-snow-layer,
   .wired-ny-confetti-layer,
-  .wired-ny-burst-layer {
+  .wired-ny-explosion-layer {
     display: none;
   }
 }

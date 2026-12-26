@@ -1,11 +1,12 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { Snowflake, Sparkles, PartyPopper, RotateCcw, X } from 'lucide-react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { Snowflake, PartyPopper, RotateCcw, X } from 'lucide-react';
 
 // Flip to `false` after the New Year season to disable seasonal FX site-wide.
 export const HOLIDAY_MODE_ENABLED = true;
 
 // Exact Midnight Eastern Standard Time (USA — Bristol, TN/VA): Jan 1, 2027 00:00:00 EST (UTC-5)
 const NYE_2027_EST_MS = Date.parse('2027-01-01T00:00:00-05:00');
+const HERO_MORPH_DURATION_MS = 3600;
 
 const BULB_PALETTE = [
   { id: 'gold', core: '#FFF9C4', glass: '#FFEE00' },
@@ -90,22 +91,21 @@ const SNOWFLAKES = Array.from({ length: 26 }, (_, i) => {
   };
 });
 
-// Luxury metallic foil confetti palette (Wired Gold, Champagne, Brushed Silver, Starlight White)
+// Pure Wired Digital Yellow & Crisp White metallic confetti palette
 const CONFETTI_COLORS = [
-  'linear-gradient(135deg, #FFEE00 0%, #FFE047 55%, #FFF9B8 100%)',
-  'linear-gradient(135deg, #FFD36E 0%, #F4B942 55%, #FFF3C4 100%)',
-  'linear-gradient(135deg, #E8ECF4 0%, #B8C2D6 55%, #FFFFFF 100%)',
-  'linear-gradient(135deg, #FFFFFF 0%, #FFF6DA 100%)',
-  'linear-gradient(135deg, #FFEE00 0%, #D4A100 100%)'
+  'linear-gradient(135deg, #FFEE00 0%, #FFE436 55%, #FFF9B8 100%)',
+  'linear-gradient(135deg, #FFFFFF 0%, #F4F6FA 60%, #FFFFFF 100%)',
+  'linear-gradient(135deg, #FFEE00 0%, #F7C900 100%)',
+  'linear-gradient(135deg, #FFFFFF 0%, #FFF7CE 100%)'
 ];
 
-// 34 continuous GPU confetti pieces (18 on mobile via CSS)
+// 34 continuous yellow & white GPU confetti pieces (18 on mobile via CSS)
 const CONFETTI_PIECES = Array.from({ length: 34 }, (_, i) => {
   const left = ((i * 29.618 + 3) % 95) + 2.5;
   const shape = i % 5 === 0 ? 'diamond' : i % 3 === 0 ? 'square' : 'ribbon';
-  const w = shape === 'ribbon' ? 10 + (i % 3) * 2 : shape === 'square' ? 6.5 : 7;
-  const h = shape === 'ribbon' ? 4 + (i % 2) : w;
-  const duration = 6.8 + (i % 7) * 0.95;
+  const w = shape === 'ribbon' ? 11 + (i % 3) * 2 : shape === 'square' ? 7 : 7.5;
+  const h = shape === 'ribbon' ? 4.5 + (i % 2) : w;
+  const duration = 6.6 + (i % 7) * 0.9;
   const delay = -((i * 1.37) % duration);
   const sway = (i % 2 === 0 ? 1 : -1) * (18 + (i % 5) * 9);
   const spin = (i % 2 === 0 ? 1 : -1) * (540 + (i % 4) * 180);
@@ -127,31 +127,36 @@ const CONFETTI_PIECES = Array.from({ length: 34 }, (_, i) => {
   };
 });
 
-// Celebratory opening confetti fountain burst (24 shards from left & right upper corners)
-const BURST_SHARDS = Array.from({ length: 24 }, (_, i) => {
-  const fromLeft = i % 2 === 0;
-  const spreadIdx = Math.floor(i / 2); // 0..11 per side
-  const tx = (fromLeft ? 1 : -1) * (12 + ((spreadIdx * 7) % 34)); // vw travel
-  const peakY = -(10 + (spreadIdx % 5) * 5); // vh upward arc
-  const endY = 58 + (spreadIdx % 6) * 9; // vh final settle
-  const rot = (fromLeft ? 1 : -1) * (420 + (spreadIdx % 4) * 180);
-  const dur = 1.95 + (spreadIdx % 5) * 0.22;
-  const delay = (spreadIdx % 4) * 0.06;
+// 48-shard 360° radial YELLOW & WHITE confetti explosion bursting from behind the hero lockup
+const EXPLOSION_SHARDS = Array.from({ length: 48 }, (_, i) => {
+  const angleRad = (i / 48) * Math.PI * 2 + (i % 3) * 0.08;
+  const ring = i % 3; // 0 = outer blast, 1 = mid blast, 2 = inner sparkle burst
+  const distX = (ring === 0 ? 46 : ring === 1 ? 33 : 20) + ((i * 5) % 11); // vw
+  const distY = (ring === 0 ? 40 : ring === 1 ? 28 : 18) + ((i * 7) % 10); // vh
+  const tx = Math.cos(angleRad) * distX;
+  const tyPeak = Math.sin(angleRad) * distY - 6; // slight upward lift on blast
+  const tyEnd = tyPeak + 24 + (i % 5) * 4; // gravity drift as shards fall
+  const shape = i % 4 === 0 ? 'diamond' : i % 3 === 0 ? 'square' : 'ribbon';
+  const w = shape === 'ribbon' ? 12 + (i % 3) * 2 : shape === 'square' ? 8 : 8.5;
+  const h = shape === 'ribbon' ? 5 : w;
+  const rot = (i % 2 === 0 ? 1 : -1) * (480 + (i % 5) * 160);
+  const dur = 2.0 + (i % 6) * 0.2;
+  const delay = (i % 4) * 0.035;
 
   return {
     id: i,
-    fromLeft,
+    shape,
+    mobileHidden: i >= 28,
     style: {
-      left: fromLeft ? '4%' : '96%',
       background: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
-      width: i % 3 === 0 ? '7px' : '11px',
-      height: i % 3 === 0 ? '7px' : '4.5px',
-      '--burst-tx': `${tx}vw`,
-      '--burst-peak-y': `${peakY}vh`,
-      '--burst-end-y': `${endY}vh`,
-      '--burst-rot': `${rot}deg`,
-      '--burst-dur': `${dur.toFixed(2)}s`,
-      '--burst-delay': `${delay.toFixed(2)}s`
+      width: `${w}px`,
+      height: `${h}px`,
+      '--exp-tx': `${tx.toFixed(1)}vw`,
+      '--exp-ty-peak': `${tyPeak.toFixed(1)}vh`,
+      '--exp-ty-end': `${tyEnd.toFixed(1)}vh`,
+      '--exp-rot': `${rot}deg`,
+      '--exp-dur': `${dur.toFixed(2)}s`,
+      '--exp-delay': `${delay.toFixed(3)}s`
     }
   };
 });
@@ -173,17 +178,17 @@ function getCountdownParts(nowMs) {
   };
 }
 
-export default function HolidayAtmosphere() {
+export default function HolidayAtmosphere({ onHeroStateChange }) {
   const [nowMs, setNowMs] = useState(() => Date.now());
   const isNewYearReached = nowMs >= NYE_2027_EST_MS;
 
-  // 'holiday' (snow + live EST countdown) | 'newyear' (Happy 2027 + metallic confetti) | 'off'
-  const [mode, setMode] = useState(() => {
+  // 'countdown' | 'morph-hero' | 'settled-2027' | 'off'
+  const [phase, setPhase] = useState(() => {
     if (!HOLIDAY_MODE_ENABLED || typeof window === 'undefined') return 'off';
     const reached = Date.now() >= NYE_2027_EST_MS;
     try {
       const params = new URLSearchParams(window.location.search);
-      if (params.get('newyear') === '2027') return 'newyear';
+      if (params.get('newyear') === '2027') return 'morph-hero';
     } catch {
       // Ignore URL parse errors
     }
@@ -191,33 +196,60 @@ export default function HolidayAtmosphere() {
       return 'off';
     }
     try {
-      const saved = window.sessionStorage.getItem('wd_seasonal_mode');
+      const saved = window.sessionStorage.getItem('wd_seasonal_mode_v2');
       if (saved === 'off') return 'off';
-      if (saved === 'newyear') return 'newyear';
-      if (saved === 'holiday' && !reached) return 'holiday';
+      if (saved === 'newyear') return 'settled-2027';
+      if (saved === 'countdown' && !reached) return 'countdown';
     } catch {
       // Ignore storage access errors
     }
-    return reached ? 'newyear' : 'holiday';
+    return reached ? 'morph-hero' : 'countdown';
   });
 
-  const [burstKey, setBurstKey] = useState(() => (Date.now() >= NYE_2027_EST_MS ? 1 : 0));
+  const [explosionKey, setExplosionKey] = useState(() => {
+    if (typeof window === 'undefined') return 0;
+    const reached = Date.now() >= NYE_2027_EST_MS;
+    const isParamPreview = new URLSearchParams(window.location.search).get('newyear') === '2027';
+    return reached || isParamPreview ? 1 : 0;
+  });
 
-  const triggerBurst = useCallback(() => {
-    setBurstKey((k) => k + 1);
+  const morphTimerRef = useRef(null);
+
+  const launchCelebrationSequence = useCallback(() => {
+    if (morphTimerRef.current) {
+      clearTimeout(morphTimerRef.current);
+      morphTimerRef.current = null;
+    }
+    setPhase('morph-hero');
+    setExplosionKey((k) => k + 1);
   }, []);
 
-  // Live 1-second tick before Midnight EST + automatic midnight EST flip to Happy 2027!
+  // Automatically morph back from HAPPY ⚡ 2027 -> WIRED ⚡ DIGITAL + settled HAPPY 2027 badge
+  useEffect(() => {
+    if (phase !== 'morph-hero') return undefined;
+    morphTimerRef.current = setTimeout(() => {
+      setPhase('settled-2027');
+      morphTimerRef.current = null;
+    }, HERO_MORPH_DURATION_MS);
+    return () => {
+      if (morphTimerRef.current) {
+        clearTimeout(morphTimerRef.current);
+        morphTimerRef.current = null;
+      }
+    };
+  }, [phase, explosionKey]);
+
+  // Live 1-second tick before Midnight EST + automatic Midnight EST explosion trigger!
   useEffect(() => {
     if (!HOLIDAY_MODE_ENABLED || isNewYearReached) return undefined;
     const tick = setInterval(() => {
       const current = Date.now();
       setNowMs(current);
       if (current >= NYE_2027_EST_MS) {
-        setMode((prev) => {
+        setPhase((prev) => {
           if (prev !== 'off') {
-            setBurstKey((k) => k + 1);
-            return 'newyear';
+            setExplosionKey((k) => k + 1);
+            return 'morph-hero';
           }
           return prev;
         });
@@ -226,51 +258,74 @@ export default function HolidayAtmosphere() {
     return () => clearInterval(tick);
   }, [isNewYearReached]);
 
+  // Persist user's preference for the session
   useEffect(() => {
     if (typeof window === 'undefined') return;
     try {
-      window.sessionStorage.setItem('wd_seasonal_mode', mode);
+      const val = phase === 'off' ? 'off' : phase === 'countdown' ? 'countdown' : 'newyear';
+      window.sessionStorage.setItem('wd_seasonal_mode_v2', val);
     } catch {
       // Ignore storage access errors
     }
-  }, [mode]);
+  }, [phase]);
 
-  if (!HOLIDAY_MODE_ENABLED) return null;
-
-  const countdown = getCountdownParts(nowMs);
-  const showLights = mode === 'holiday' || mode === 'newyear';
-  const showSnow = mode === 'holiday';
-  const showNewYear = mode === 'newyear';
-
-  const handlePrimaryToggle = () => {
-    if (mode === 'off') {
+  const handlePrimaryToggle = useCallback(() => {
+    if (phase === 'off') {
       if (isNewYearReached) {
-        setMode('newyear');
-        triggerBurst();
+        launchCelebrationSequence();
       } else {
-        setMode('holiday');
+        setPhase('countdown');
       }
       return;
     }
 
     if (isNewYearReached) {
-      // After midnight EST: toggle Happy 2027 off/on cleanly
-      setMode('off');
+      // After midnight EST: replay the hero explosion + yellow/white confetti on click!
+      launchCelebrationSequence();
       return;
     }
 
-    // Before midnight EST: instant toggle between Countdown Preview <-> Happy 2027 Celebration!
-    if (mode === 'holiday') {
-      setMode('newyear');
-      triggerBurst();
+    // Before midnight EST: toggle cleanly between Countdown <-> Full 2027 Explosion Preview
+    if (phase === 'countdown') {
+      launchCelebrationSequence();
     } else {
-      setMode('holiday');
+      if (morphTimerRef.current) {
+        clearTimeout(morphTimerRef.current);
+        morphTimerRef.current = null;
+      }
+      setPhase('countdown');
     }
-  };
+  }, [phase, isNewYearReached, launchCelebrationSequence]);
+
+  const countdown = getCountdownParts(nowMs);
+
+  // Sync live phase & countdown cleanly into SpiralHero
+  useEffect(() => {
+    if (!onHeroStateChange) return;
+    onHeroStateChange({
+      phase: HOLIDAY_MODE_ENABLED ? phase : 'off',
+      countdown,
+      isNewYearReached,
+      onAction: handlePrimaryToggle
+    });
+  }, [onHeroStateChange, phase, countdown.days, countdown.hours, countdown.minutes, countdown.seconds, isNewYearReached, handlePrimaryToggle]);
+
+  // Reset hero state if component unmounts (e.g. navigating away from Home)
+  useEffect(() => {
+    return () => {
+      onHeroStateChange?.(null);
+    };
+  }, [onHeroStateChange]);
+
+  if (!HOLIDAY_MODE_ENABLED) return null;
+
+  const isCelebrating = phase === 'morph-hero' || phase === 'settled-2027';
+  const showLights = phase !== 'off';
+  const showSnow = phase === 'countdown';
 
   return (
     <>
-      {/* 1. Warm Champagne & Electric-Gold Edison Festoon Lights (both Holiday & New Year) */}
+      {/* 1. Warm Champagne & Electric-Gold Edison Festoon Lights (both Countdown & 2027 modes) */}
       {showLights && (
         <div className="wired-holiday-lights-wrap" aria-hidden="true">
           <svg
@@ -359,63 +414,7 @@ export default function HolidayAtmosphere() {
         </div>
       )}
 
-      {/* 2. Hero Stage Ribbon: Live 2027 EST Countdown OR Animated HAPPY 2027 Celebration Pill */}
-      {showLights && (
-        <div className="wired-ny-stage-ribbon">
-          {showNewYear ? (
-            <button
-              type="button"
-              className="wired-ny-celebration-pill"
-              onClick={handlePrimaryToggle}
-              title={
-                isNewYearReached
-                  ? 'Happy New Year 2027 from Wired Digital!'
-                  : 'Previewing Happy 2027 — click to return to live countdown'
-              }
-            >
-              <Sparkles size={14} className="wired-ny-sparkle-icon" />
-              <span className="wired-ny-kicker">HAPPY NEW YEAR</span>
-              <span className="wired-ny-year-glow">2027</span>
-              {!isNewYearReached && <span className="wired-ny-preview-tag">PREVIEW</span>}
-              <Sparkles size={14} className="wired-ny-sparkle-icon delay" />
-            </button>
-          ) : (
-            <button
-              type="button"
-              className="wired-ny-countdown-pill"
-              onClick={handlePrimaryToggle}
-              title="Click to preview the Happy 2027 confetti celebration"
-            >
-              <Sparkles size={12} className="wired-ny-countdown-icon" />
-              <span className="wired-ny-cd-label">2027 IN</span>
-              <span className="wired-ny-cd-clock">
-                <span>
-                  {countdown.days}
-                  <small>D</small>
-                </span>
-                <i className="wired-ny-cd-sep">:</i>
-                <span>
-                  {countdown.hours}
-                  <small>H</small>
-                </span>
-                <i className="wired-ny-cd-sep">:</i>
-                <span>
-                  {countdown.minutes}
-                  <small>M</small>
-                </span>
-                <i className="wired-ny-cd-sep">:</i>
-                <span>
-                  {countdown.seconds}
-                  <small>S</small>
-                </span>
-              </span>
-              <span className="wired-ny-cd-tz">EST</span>
-            </button>
-          )}
-        </div>
-      )}
-
-      {/* 3A. Holiday Mode: Ultra-Light Pure-CSS Depth-of-Field Falling Snow */}
+      {/* 2. Holiday Countdown Mode: Falling Snow */}
       {showSnow && (
         <div className="wired-holiday-snow-layer" aria-hidden="true">
           {SNOWFLAKES.map((flake) => (
@@ -428,15 +427,16 @@ export default function HolidayAtmosphere() {
         </div>
       )}
 
-      {/* 3B. Happy 2027 Mode: Celebratory Opening Burst + Continuous Metallic Foil Confetti */}
-      {showNewYear && (
+      {/* 3. Happy 2027 Mode: 360° Center Yellow & White Explosion + Continuous Yellow & White Confetti */}
+      {isCelebrating && (
         <>
-          {burstKey > 0 && (
-            <div key={burstKey} className="wired-ny-burst-layer" aria-hidden="true">
-              {BURST_SHARDS.map((shard) => (
+          {explosionKey > 0 && (
+            <div key={explosionKey} className="wired-ny-explosion-layer" aria-hidden="true">
+              <span className="wired-ny-explosion-flash" />
+              {EXPLOSION_SHARDS.map((shard) => (
                 <span
                   key={shard.id}
-                  className="wired-ny-burst-shard"
+                  className={`wired-ny-explosion-shard shape-${shard.shape}${shard.mobileHidden ? ' confetti-desktop-only' : ''}`}
                   style={shard.style}
                 />
               ))}
@@ -455,24 +455,24 @@ export default function HolidayAtmosphere() {
         </>
       )}
 
-      {/* 4. Bottom-Left Frosted-Glass Control Dock (Preview 2027 <-> Back to Countdown + Off) */}
+      {/* 4. Bottom-Left Frosted-Glass Control Dock */}
       <div className="wired-holiday-control-dock">
         <button
           type="button"
-          className={`wired-holiday-toggle${mode !== 'off' ? ' is-on' : ''}${showNewYear ? ' is-newyear' : ''}`}
+          className={`wired-holiday-toggle${phase !== 'off' ? ' is-on' : ''}${isCelebrating ? ' is-newyear' : ''}`}
           onClick={handlePrimaryToggle}
-          aria-pressed={mode !== 'off'}
+          aria-pressed={phase !== 'off'}
           title={
-            mode === 'off'
+            phase === 'off'
               ? 'Turn on seasonal animations'
               : isNewYearReached
-                ? 'Toggle Happy 2027 celebration'
-                : mode === 'holiday'
-                  ? 'Preview Happy 2027 confetti & animation'
-                  : 'Switch back to Holiday snow & live 2027 EST countdown'
+                ? 'Replay the Happy 2027 explosion'
+                : phase === 'countdown'
+                  ? 'Preview the Happy 2027 hero morph & confetti explosion'
+                  : 'Return to live 2027 EST countdown & snow'
           }
         >
-          {mode === 'off' ? (
+          {phase === 'off' ? (
             <>
               <Snowflake size={13} />
               <span>{isNewYearReached ? 'HAPPY 2027' : 'HOLIDAY FX'}</span>
@@ -480,9 +480,9 @@ export default function HolidayAtmosphere() {
           ) : isNewYearReached ? (
             <>
               <PartyPopper size={13} />
-              <span>HAPPY 2027 ON</span>
+              <span>REPLAY 2027</span>
             </>
-          ) : mode === 'holiday' ? (
+          ) : phase === 'countdown' ? (
             <>
               <PartyPopper size={13} />
               <span>PREVIEW 2027</span>
@@ -495,11 +495,17 @@ export default function HolidayAtmosphere() {
           )}
         </button>
 
-        {mode !== 'off' && (
+        {phase !== 'off' && (
           <button
             type="button"
             className="wired-holiday-off-btn"
-            onClick={() => setMode('off')}
+            onClick={() => {
+              if (morphTimerRef.current) {
+                clearTimeout(morphTimerRef.current);
+                morphTimerRef.current = null;
+              }
+              setPhase('off');
+            }}
             aria-label="Turn off seasonal animations"
             title="Turn off seasonal animations"
           >

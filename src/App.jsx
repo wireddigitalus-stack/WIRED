@@ -57,6 +57,7 @@ export default function App() {
   const [contactOpen, setContactOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [deferredReady, setDeferredReady] = useState(false);
+  const [seasonalHero, setSeasonalHero] = useState(null);
 
   useEffect(() => {
     const initialNode = resolveInitialSeoNodeFromUrl();
@@ -412,12 +413,13 @@ export default function App() {
               <div className="home-hero-stage-wrap">
                 {deferredReady && (
                   <Suspense fallback={null}>
-                    <HolidayAtmosphere />
+                    <HolidayAtmosphere onHeroStateChange={setSeasonalHero} />
                   </Suspense>
                 )}
                 <SpiralHero
                   onScrollToSection={handleScrollToSection}
                   onNavigateTab={handleNavigateTab}
+                  seasonalHero={seasonalHero}
                 />
               </div>
             )}

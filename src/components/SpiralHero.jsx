@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Sparkles, Cpu, LayoutDashboard, Film } from 'lucide-react';
+import React, { useState } from 'react';
+import { Sparkles } from 'lucide-react';
 
 /**
  * Generates a clean, smooth, razor-sharp Tim Burton optical swirl ribbon path.
@@ -32,7 +32,7 @@ function buildCleanBurtonSwirlPath(turns = 7.5, innerR = 6, spacing = 132, thick
 
 const SWIRL_PATH = buildCleanBurtonSwirlPath(7.5, 4, 134, 68, 720);
 
-export default function SpiralHero({ onScrollToSection, onNavigateTab }) {
+export default function SpiralHero({ onScrollToSection, onNavigateTab, seasonalHero }) {
   const [surge, setSurge] = useState(false);
 
   const triggerSurge = () => {
@@ -40,9 +40,16 @@ export default function SpiralHero({ onScrollToSection, onNavigateTab }) {
     setTimeout(() => setSurge(false), 650);
   };
 
+  const seasonalPhase = seasonalHero?.phase || 'off';
+  const isMorphHero = seasonalPhase === 'morph-hero';
+  const isCountdown = seasonalPhase === 'countdown';
+  const isSettled2027 = seasonalPhase === 'settled-2027';
+  const countdown = seasonalHero?.countdown;
+  const isNewYearReached = Boolean(seasonalHero?.isNewYearReached);
+
   return (
     <section
-      className={`site-hero-banner ${surge ? 'voltage-surge' : ''}`}
+      className={`site-hero-banner ${surge || isMorphHero ? 'voltage-surge' : ''}`}
       aria-label="Wired Digital Hero Banner"
     >
       <div className="site-banner-viewport">
@@ -108,28 +115,50 @@ export default function SpiralHero({ onScrollToSection, onNavigateTab }) {
 
         {/* Center Stage Lockup: Pure Iconic WIRED ⚡ DIGITAL + creative + intelligent + fast */}
         <div className="site-banner-center-content">
-          <div className="ios-hero-glass-Dock">
+          <div className={`ios-hero-glass-Dock${isMorphHero ? ' is-ny-morphing' : ''}`}>
             <h1
-              className="hero-title-lockup"
+              className={`hero-title-lockup${isMorphHero ? ' is-morph-2027' : ''}`}
               onClick={triggerSurge}
               title="Click for High-Voltage Surge"
             >
-              <span className="hero-word">WIRED</span>
-              <span className="hero-bolt-wrapper" aria-hidden="true">
-                <svg viewBox="0 0 68 136" className="hero-lightning-svg">
-                  <polygon
-                    points="46,7 10,79 36,79 24,135 67,61 40,61"
-                    fill="#000000"
-                  />
-                  <polygon
-                    points="42,2 6,74 32,74 20,134 64,56 36,56"
-                    fill="#FFEE00"
-                    stroke="#050505"
-                    strokeWidth="2.5"
-                  />
-                </svg>
+              <span className="hero-base-lockup">
+                <span className="hero-word">WIRED</span>
+                <span className="hero-bolt-wrapper" aria-hidden="true">
+                  <svg viewBox="0 0 68 136" className="hero-lightning-svg">
+                    <polygon
+                      points="46,7 10,79 36,79 24,135 67,61 40,61"
+                      fill="#000000"
+                    />
+                    <polygon
+                      points="42,2 6,74 32,74 20,134 64,56 36,56"
+                      fill="#FFEE00"
+                      stroke="#050505"
+                      strokeWidth="2.5"
+                    />
+                  </svg>
+                </span>
+                <span className="hero-word">DIGITAL</span>
               </span>
-              <span className="hero-word">DIGITAL</span>
+
+              {/* Visual-only morph overlay: flashes into blazing HAPPY ⚡ 2027, then morphs right back */}
+              <span className="hero-ny-morph-overlay" aria-hidden="true">
+                <span className="hero-word hero-word-ny-white">HAPPY</span>
+                <span className="hero-bolt-wrapper hero-bolt-ny">
+                  <svg viewBox="0 0 68 136" className="hero-lightning-svg">
+                    <polygon
+                      points="46,7 10,79 36,79 24,135 67,61 40,61"
+                      fill="#000000"
+                    />
+                    <polygon
+                      points="42,2 6,74 32,74 20,134 64,56 36,56"
+                      fill="#FFEE00"
+                      stroke="#050505"
+                      strokeWidth="2.5"
+                    />
+                  </svg>
+                </span>
+                <span className="hero-word hero-word-ny-yellow">2027</span>
+              </span>
             </h1>
 
             {/* Signature Slate/iOS Glass Tagline Bar: creative + intelligent + fast */}
@@ -141,6 +170,68 @@ export default function SpiralHero({ onScrollToSection, onNavigateTab }) {
               <span className="tagline-word">fast</span>
             </div>
           </div>
+
+          {/* Bigger Live 2027 EST Countdown / Final Settled HAPPY 2027 Slot Directly Under Hero Card */}
+          {(isCountdown || isSettled2027) && (
+            <div className="hero-seasonal-slot">
+              {isCountdown && countdown && (
+                <button
+                  type="button"
+                  className="wired-ny-countdown-card"
+                  onClick={() => seasonalHero?.onAction?.()}
+                  title="Click to preview the Happy 2027 explosion & confetti celebration"
+                >
+                  <span className="wired-ny-cd-kicker">
+                    <Sparkles size={13} className="wired-ny-countdown-icon" />
+                    <span>COUNTDOWN TO 2027</span>
+                    <span className="wired-ny-cd-tz">EST</span>
+                  </span>
+                  <span className="wired-ny-cd-units">
+                    <span className="wired-ny-cd-box">
+                      <strong>{countdown.days}</strong>
+                      <small>DAYS</small>
+                    </span>
+                    <i className="wired-ny-cd-colon">:</i>
+                    <span className="wired-ny-cd-box">
+                      <strong>{countdown.hours}</strong>
+                      <small>HRS</small>
+                    </span>
+                    <i className="wired-ny-cd-colon">:</i>
+                    <span className="wired-ny-cd-box">
+                      <strong>{countdown.minutes}</strong>
+                      <small>MIN</small>
+                    </span>
+                    <i className="wired-ny-cd-colon">:</i>
+                    <span className="wired-ny-cd-box">
+                      <strong>{countdown.seconds}</strong>
+                      <small>SEC</small>
+                    </span>
+                  </span>
+                </button>
+              )}
+
+              {isSettled2027 && (
+                <button
+                  type="button"
+                  className="wired-ny-settled-card"
+                  onClick={() => seasonalHero?.onAction?.()}
+                  title={
+                    isNewYearReached
+                      ? 'Click to replay the Happy 2027 celebration'
+                      : 'Click to return to the live 2027 EST countdown'
+                  }
+                >
+                  <Sparkles size={18} className="wired-ny-sparkle-icon" />
+                  <span className="wired-ny-settled-copy">
+                    <span className="wired-ny-settled-kicker">HAPPY NEW YEAR</span>
+                    <span className="wired-ny-settled-year">2027</span>
+                  </span>
+                  {!isNewYearReached && <span className="wired-ny-preview-tag">PREVIEW</span>}
+                  <Sparkles size={18} className="wired-ny-sparkle-icon delay" />
+                </button>
+              )}
+            </div>
+          )}
         </div>
       </div>
 

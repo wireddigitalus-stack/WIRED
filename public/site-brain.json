@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-26T15:50:22.753Z",
+  "generatedAt": "2026-12-26T16:07:24.286Z",
   "masterDocPath": "BRAIN.md",
   "healthStatus": {
     "overall": "HEALTHY",
@@ -597,8 +597,8 @@
       {
         "file": "src/components/HolidayAtmosphere.jsx",
         "name": "HolidayAtmosphere.jsx",
-        "lines": 513,
-        "sizeKb": 17.5
+        "lines": 519,
+        "sizeKb": 17.9
       },
       {
         "file": "src/components/LegendsWall.jsx",
@@ -645,8 +645,8 @@
       {
         "file": "src/components/SpiralHero.jsx",
         "name": "SpiralHero.jsx",
-        "lines": 163,
-        "sizeKb": 6.4
+        "lines": 254,
+        "sizeKb": 10.6
       },
       {
         "file": "src/components/VideoLightboxModal.jsx",
@@ -747,8 +747,8 @@
       {
         "file": "src/styles.css",
         "name": "styles.css",
-        "lines": 13781,
-        "sizeKb": 271.2
+        "lines": 13962,
+        "sizeKb": 275.4
       }
     ]
   },
@@ -1084,6 +1084,11 @@
   ],
   "recentCommits": [
     {
+      "hash": "5a13b49",
+      "date": "2026-12-26",
+      "subject": "Add live 2027 EST countdown, metallic confetti burst, HAPPY 2027 badge, and preview/countdown toggle"
+    },
+    {
       "hash": "105d464",
       "date": "2026-12-18",
       "subject": "Rotate owner admin dashboard PIN hash"
@@ -1152,11 +1157,6 @@
       "hash": "b59c568",
       "date": "2026-10-28",
       "subject": "Modernize Site Brain UI: IDE code window with line numbers & expand/copy, auto-sizing studio fields with live pills, and slim dark scrollbars"
-    },
-    {
-      "hash": "e342c1b",
-      "date": "2026-10-28",
-      "subject": "Add Site Brain knowledge tree, Guardrail Doctor CLI, snapshot rollback, and /#admin Safe Editor tab"
     }
   ]
 }

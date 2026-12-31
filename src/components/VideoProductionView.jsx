@@ -187,7 +187,7 @@ export default function VideoProductionView({ onOpenVideoModal, onOpenContact, o
                 lyric visuals for <strong>Alice Cooper</strong>, or directing the VEVO
                 music video that helped land <strong>Full Devil Jacket</strong> their
                 record deal with <strong>eOne</strong>, Wired Digital delivers broadcast
-                and arena-ready visuals with unmistakable edge.
+                and arena-ready visuals with unmistakable edge. No AI was used in this video.
               </p>
               <div className="reel-stats-grid">
                 <div className="reel-stat-box">
@@ -367,6 +367,7 @@ export default function VideoProductionView({ onOpenVideoModal, onOpenContact, o
                     </span>
                   </div>
                   <h3 className="yt-np-title">{activeVideoObj.title}</h3>
+                  <p className="yt-np-no-ai-note">No AI was used in this video.</p>
                 </div>
 
                 <div className="yt-now-playing-controls">

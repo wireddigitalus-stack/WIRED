@@ -568,7 +568,7 @@ export const FEATURED_WORK = [
     thumbnail: 'https://i.ytimg.com/vi/Qmf-dN9gsGM/maxresdefault.jpg',
     fallbackThumb: 'https://i.ytimg.com/vi/Qmf-dN9gsGM/hqdefault.jpg',
     description:
-      'High-energy split-screen and studio performance edit uniting Lzzy Hale & Halestorm with rock legend Paul Rodgers for the official Bad Company tribute release.',
+      'High-energy split-screen and studio performance edit uniting Lzzy Hale & Halestorm with rock legend Paul Rodgers for the official Bad Company tribute release. No AI was used in this video.',
     tags: ['Remote Global Editing', 'Multi-Cam Finishing', 'Major Label Delivery']
   },
   {
@@ -584,7 +584,7 @@ export const FEATURED_WORK = [
     thumbnail: 'https://i.ytimg.com/vi/rcEbSkaAqkg/maxresdefault.jpg',
     fallbackThumb: 'https://i.ytimg.com/vi/rcEbSkaAqkg/hqdefault.jpg',
     description:
-      'Custom-crafted carved wood desk art direction, kinetic ink typography, and gritty rock animation celebrating Alice Cooper\'s generational anthem "School\'s Out".',
+      'Custom-crafted carved wood desk art direction, kinetic ink typography, and gritty rock animation celebrating Alice Cooper\'s generational anthem "School\'s Out". No AI was used in this video.',
     tags: ['Official Lyric Video', 'Custom Animation', 'Remote Worldwide']
   },
   {
@@ -601,7 +601,7 @@ export const FEATURED_WORK = [
     thumbnail: 'https://i.ytimg.com/vi/DkTGpDq6Pcg/maxresdefault.jpg',
     fallbackThumb: 'https://i.ytimg.com/vi/DkTGpDq6Pcg/hqdefault.jpg',
     description:
-      'The music video that helped land the band\'s deal with eOne.',
+      'The music video that helped land the band\'s deal with eOne. No AI was used in this video.',
     tags: ['Directed & Edited', '2D Animation Hybrid', 'VEVO / eOne']
   },
   {
@@ -617,7 +617,7 @@ export const FEATURED_WORK = [
     thumbnail: 'https://i.ytimg.com/vi/-uM3mZFoUrU/hqdefault.jpg',
     fallbackThumb: 'https://i.ytimg.com/vi/-uM3mZFoUrU/0.jpg',
     description:
-      'Cinematic rock performance and dark visual storytelling directed and edited by Rob Neilson for Full Devil Jacket’s official eOne / VEVO release "Killers".',
+      'Cinematic rock performance and dark visual storytelling directed and edited by Rob Neilson for Full Devil Jacket’s official eOne / VEVO release "Killers". No AI was used in this video.',
     tags: ['Directed & Edited', 'Cinematic Rock Production', 'VEVO / eOne']
   }
 ];

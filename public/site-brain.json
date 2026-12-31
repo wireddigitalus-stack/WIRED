@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-26T16:07:24.286Z",
+  "generatedAt": "2026-12-31T19:38:48.625Z",
   "masterDocPath": "BRAIN.md",
   "healthStatus": {
     "overall": "HEALTHY",
@@ -560,7 +560,7 @@
         "file": "src/data/wiredData.js",
         "name": "wiredData.js",
         "lines": 1019,
-        "sizeKb": 37.6
+        "sizeKb": 37.7
       }
     ],
     "components": [
@@ -657,8 +657,8 @@
       {
         "file": "src/components/VideoProductionView.jsx",
         "name": "VideoProductionView.jsx",
-        "lines": 601,
-        "sizeKb": 25.4
+        "lines": 602,
+        "sizeKb": 25.5
       },
       {
         "file": "src/components/WebCreationView.jsx",
@@ -747,8 +747,8 @@
       {
         "file": "src/styles.css",
         "name": "styles.css",
-        "lines": 13962,
-        "sizeKb": 275.4
+        "lines": 13968,
+        "sizeKb": 275.5
       }
     ]
   },
@@ -1084,6 +1084,11 @@
   ],
   "recentCommits": [
     {
+      "hash": "f231e45",
+      "date": "2026-12-26",
+      "subject": "Choreograph 3-act HAPPY 2027 hero morph, 360 yellow/white confetti explosion, and larger under-hero EST countdown"
+    },
+    {
       "hash": "5a13b49",
       "date": "2026-12-26",
       "subject": "Add live 2027 EST countdown, metallic confetti burst, HAPPY 2027 badge, and preview/countdown toggle"
@@ -1152,11 +1157,6 @@
       "hash": "d99f89f",
       "date": "2026-10-28",
       "subject": "Collapse Supabase connection card into a compact status bar by default in /#admin Leads CRM"
-    },
-    {
-      "hash": "b59c568",
-      "date": "2026-10-28",
-      "subject": "Modernize Site Brain UI: IDE code window with line numbers & expand/copy, auto-sizing studio fields with live pills, and slim dark scrollbars"
     }
   ]
 }

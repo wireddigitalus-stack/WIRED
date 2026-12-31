@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-31T19:38:48.625Z",
+  "generatedAt": "2026-12-31T23:52:20.741Z",
   "masterDocPath": "BRAIN.md",
   "healthStatus": {
     "overall": "HEALTHY",
@@ -657,8 +657,8 @@
       {
         "file": "src/components/VideoProductionView.jsx",
         "name": "VideoProductionView.jsx",
-        "lines": 602,
-        "sizeKb": 25.5
+        "lines": 620,
+        "sizeKb": 26.5
       },
       {
         "file": "src/components/WebCreationView.jsx",
@@ -747,8 +747,8 @@
       {
         "file": "src/styles.css",
         "name": "styles.css",
-        "lines": 13968,
-        "sizeKb": 275.5
+        "lines": 14006,
+        "sizeKb": 276.3
       }
     ]
   },
@@ -1084,6 +1084,11 @@
   ],
   "recentCommits": [
     {
+      "hash": "f19e8dc",
+      "date": "2026-12-31",
+      "subject": "Add 'No AI was used in this video.' to featured video descriptions and Video Production player"
+    },
+    {
       "hash": "f231e45",
       "date": "2026-12-26",
       "subject": "Choreograph 3-act HAPPY 2027 hero morph, 360 yellow/white confetti explosion, and larger under-hero EST countdown"
@@ -1152,11 +1157,6 @@
       "hash": "a3a353f",
       "date": "2026-10-28",
       "subject": "BRAIN.md: fix stale export names, pricing sync matrix, and 3-Ring definitions"
-    },
-    {
-      "hash": "d99f89f",
-      "date": "2026-10-28",
-      "subject": "Collapse Supabase connection card into a compact status bar by default in /#admin Leads CRM"
     }
   ]
 }

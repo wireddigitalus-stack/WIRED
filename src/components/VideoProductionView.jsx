@@ -228,6 +228,24 @@ export default function VideoProductionView({ onOpenVideoModal, onOpenContact, o
               <ExternalLink size={15} />
             </a>
           </div>
+
+          <aside className="video-craft-note-card" aria-label="A note on hand-crafted editing and AI">
+            <span className="video-craft-note-kicker">
+              <Film size={13} />
+              <span>A NOTE ON CRAFT &amp; AI // HAND-EDITED &amp; HAND-ANIMATED</span>
+            </span>
+            <p className="video-craft-note-copy">
+              <strong>At Wired Digital, we still edit and animate our music videos by hand.</strong>{' '}
+              That&apos;s not to say AI doesn&apos;t have its place—used selectively to build an element
+              in an artful, tasteful way, it can be a useful tool.{' '}
+              <strong>
+                But when music is made by humans, we believe the visuals should be conceived,
+                crafted, and edited by a human too.
+              </strong>{' '}
+              Music fans can feel the difference, and we respect the artists and listeners who want
+              real human craft behind the music they love.
+            </p>
+          </aside>
         </div>
       </section>
 

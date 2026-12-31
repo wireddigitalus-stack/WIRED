@@ -13368,22 +13368,23 @@ a.mobile-nav-item {
 
 .wired-snowflake {
   position: absolute;
-  top: -16px;
+  top: -24px;
   border-radius: 50%;
   will-change: transform;
   animation: wiredSnowFall var(--snow-dur, 16s) linear var(--snow-delay, 0s) infinite;
 }
 
 .wired-snowflake.layer-far {
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 248, 224, 0.45) 55%, rgba(255, 255, 255, 0) 100%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 0%, rgba(226, 240, 255, 0.56) 52%, rgba(255, 255, 255, 0) 100%);
 }
 
 .wired-snowflake.layer-mid {
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.98) 0%, rgba(255, 244, 210, 0.6) 48%, rgba(255, 255, 255, 0) 100%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 1) 0%, rgba(232, 244, 255, 0.72) 45%, rgba(220, 238, 255, 0.14) 74%, rgba(255, 255, 255, 0) 100%);
+  box-shadow: 0 0 8px rgba(220, 240, 255, 0.35);
 }
 
 .wired-snowflake.layer-bokeh {
-  background: radial-gradient(circle, rgba(255, 249, 225, 0.72) 0%, rgba(255, 238, 0, 0.16) 45%, rgba(255, 255, 255, 0) 76%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.78) 0%, rgba(218, 236, 255, 0.34) 44%, rgba(255, 255, 255, 0) 76%);
 }
 
 @keyframes wiredSnowFall {
@@ -13983,6 +13984,99 @@ a.mobile-nav-item {
   }
 }
 
+/* ---- Slowly Hazing Winter Frost on Top Glass Nav & Hero Glass Card ---- */
+html[data-winter-frost='on'] .ios-dynamic-island-nav,
+html[data-winter-frost='on'] .ios-hero-glass-Dock {
+  position: relative;
+  overflow: hidden;
+}
+
+html[data-winter-frost='on'] .ios-dynamic-island-nav > *,
+html[data-winter-frost='on'] .ios-hero-glass-Dock > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Slowly creeping frosted ice-crystal haze around the top rim & glass corners */
+html[data-winter-frost='on'] .ios-dynamic-island-nav::before,
+html[data-winter-frost='on'] .ios-hero-glass-Dock::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 36% 145% at 6% 0%, rgba(226, 242, 255, 0.34) 0%, rgba(205, 230, 255, 0.12) 45%, transparent 74%),
+    radial-gradient(ellipse 36% 145% at 94% 0%, rgba(226, 242, 255, 0.34) 0%, rgba(205, 230, 255, 0.12) 45%, transparent 74%),
+    radial-gradient(ellipse 52% 90% at 50% 0%, rgba(242, 250, 255, 0.22) 0%, rgba(212, 234, 255, 0.08) 52%, transparent 80%),
+    linear-gradient(180deg, rgba(232, 245, 255, 0.22) 0%, rgba(220, 238, 255, 0.06) 26%, transparent 58%, rgba(216, 236, 255, 0.08) 100%);
+  box-shadow:
+    inset 0 2px 10px rgba(232, 246, 255, 0.42),
+    inset 0 0 22px rgba(196, 226, 255, 0.14);
+  opacity: 0;
+  animation: wiredWinterFrostCreep 18s cubic-bezier(0.22, 1, 0.36, 1) 0.8s forwards;
+}
+
+/* Crisp frosted snow-dusted upper lip shimmer */
+html[data-winter-frost='on'] .ios-dynamic-island-nav::after,
+html[data-winter-frost='on'] .ios-hero-glass-Dock::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 3%;
+  right: 3%;
+  height: 3px;
+  z-index: 3;
+  border-radius: 999px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(235, 246, 255, 0.65) 14%,
+    rgba(255, 255, 255, 0.92) 32%,
+    rgba(218, 238, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0.9) 70%,
+    rgba(235, 246, 255, 0.62) 86%,
+    transparent 100%
+  );
+  box-shadow: 0 1px 10px rgba(220, 242, 255, 0.55);
+  opacity: 0;
+  animation: wiredWinterFrostRim 18s cubic-bezier(0.22, 1, 0.36, 1) 1.4s forwards;
+}
+
+/* Subtle frosty border tint on the glass cards */
+html[data-winter-frost='on'] .ios-dynamic-island-nav {
+  border-color: rgba(218, 238, 255, 0.3);
+}
+
+html[data-winter-frost='on'] .ios-hero-glass-Dock:not(.is-ny-morphing) {
+  border-color: rgba(218, 238, 255, 0.32);
+}
+
+@keyframes wiredWinterFrostCreep {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.42;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes wiredWinterFrostRim {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.45);
+  }
+  100% {
+    opacity: 0.92;
+    transform: scaleX(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .wired-holiday-bulb-halo,
   .wired-holiday-bulb-glass,
@@ -13992,7 +14086,11 @@ a.mobile-nav-item {
   .wired-ny-explosion-flash,
   .wired-ny-settled-card::after,
   .wired-ny-settled-year,
-  .wired-ny-sparkle-icon {
+  .wired-ny-sparkle-icon,
+  html[data-winter-frost='on'] .ios-dynamic-island-nav::before,
+  html[data-winter-frost='on'] .ios-dynamic-island-nav::after,
+  html[data-winter-frost='on'] .ios-hero-glass-Dock::before,
+  html[data-winter-frost='on'] .ios-hero-glass-Dock::after {
     animation: none !important;
   }
   .wired-holiday-snow-layer,

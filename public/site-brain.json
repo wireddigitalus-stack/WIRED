@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-31T23:52:20.741Z",
+  "generatedAt": "2026-12-31T23:59:02.142Z",
   "masterDocPath": "BRAIN.md",
   "healthStatus": {
     "overall": "HEALTHY",
@@ -597,8 +597,8 @@
       {
         "file": "src/components/HolidayAtmosphere.jsx",
         "name": "HolidayAtmosphere.jsx",
-        "lines": 519,
-        "sizeKb": 17.9
+        "lines": 565,
+        "sizeKb": 19.4
       },
       {
         "file": "src/components/LegendsWall.jsx",
@@ -747,8 +747,8 @@
       {
         "file": "src/styles.css",
         "name": "styles.css",
-        "lines": 14006,
-        "sizeKb": 276.3
+        "lines": 14104,
+        "sizeKb": 279.3
       }
     ]
   },
@@ -1084,6 +1084,11 @@
   ],
   "recentCommits": [
     {
+      "hash": "a976cc9",
+      "date": "2026-12-31",
+      "subject": "Add 'A Note on Craft & AI' hand-edited music video philosophy card on Video Production page"
+    },
+    {
       "hash": "f19e8dc",
       "date": "2026-12-31",
       "subject": "Add 'No AI was used in this video.' to featured video descriptions and Video Production player"
@@ -1152,11 +1157,6 @@
       "hash": "7a0983c",
       "date": "2026-10-28",
       "subject": "Harden Site Brain: single-source PRICING_TIERS, strict 3-tier price sync check, BRAIN.md accuracy guardrail (#8), and full 41-file snapshots"
-    },
-    {
-      "hash": "a3a353f",
-      "date": "2026-10-28",
-      "subject": "BRAIN.md: fix stale export names, pricing sync matrix, and 3-Ring definitions"
     }
   ]
 }

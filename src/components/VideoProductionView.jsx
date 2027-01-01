@@ -257,52 +257,54 @@ export default function VideoProductionView({ onOpenVideoModal, onOpenContact, o
           <div className="yt-channel-shell">
             {/* Top Channel Header Bar */}
             <div className="yt-channel-header">
-              <div className="yt-channel-identity">
-                <div className="yt-avatar-ring">
-                  <img
-                    src={BRAND_INFO.logoSrc}
-                    alt="Wired Digital Creative YouTube"
-                    className="yt-avatar-img"
-                  />
-                </div>
-                <div className="yt-channel-meta">
-                  <div className="yt-live-badge-row">
-                    <span className="yt-live-pulse-dot" />
-                    <span className="yt-live-kicker">
-                      OFFICIAL YOUTUBE CHANNEL FEED // {YOUTUBE_CHANNEL_DATA.handle}
-                    </span>
+              <div className="yt-channel-top-row">
+                <div className="yt-channel-identity">
+                  <div className="yt-avatar-ring">
+                    <img
+                      src={BRAND_INFO.logoSrc}
+                      alt="Wired Digital Creative YouTube"
+                      className="yt-avatar-img"
+                    />
                   </div>
-                  <h2 className="yt-channel-title">
-                    WIRED ϟ DIGITAL <span className="text-yellow">YOUTUBE BROADCAST DECK</span>
-                  </h2>
-                  <p className="yt-channel-sub">
-                    {YOUTUBE_CHANNEL_DATA.bio} — stream all {YOUTUBE_CHANNEL_DATA.videos.length}{' '}
-                    official Music Videos, Custom Lyric Videos &amp; the Channel Trailer directly below.
-                  </p>
+                  <div className="yt-channel-meta">
+                    <div className="yt-live-badge-row">
+                      <span className="yt-live-pulse-dot" />
+                      <span className="yt-live-kicker">
+                        OFFICIAL YOUTUBE FEED // {YOUTUBE_CHANNEL_DATA.handle}
+                      </span>
+                    </div>
+                    <h2 className="yt-channel-title">
+                      WIRED ϟ DIGITAL <span className="text-yellow">VIDEO LIBRARY</span>
+                    </h2>
+                  </div>
+                </div>
+
+                <div className="yt-channel-header-actions">
+                  <button
+                    type="button"
+                    className={`yt-mode-toggle-btn ${embedPlaylistMode ? 'active' : ''}`}
+                    onClick={() => setEmbedPlaylistMode(!embedPlaylistMode)}
+                    title="Switch between Individual Video Embed and Full YouTube Playlist Player"
+                  >
+                    <ListVideo size={14} />
+                    <span>{embedPlaylistMode ? 'SINGLE VIDEO' : 'PLAYLIST MODE'}</span>
+                  </button>
+                  <a
+                    href={YOUTUBE_CHANNEL_DATA.subscribeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="yt-subscribe-btn"
+                  >
+                    <Tv size={14} />
+                    <span>SUBSCRIBE ON YOUTUBE</span>
+                    <ExternalLink size={13} />
+                  </a>
                 </div>
               </div>
 
-              <div className="yt-channel-header-actions">
-                <button
-                  type="button"
-                  className={`yt-mode-toggle-btn ${embedPlaylistMode ? 'active' : ''}`}
-                  onClick={() => setEmbedPlaylistMode(!embedPlaylistMode)}
-                  title="Switch between Individual Video Embed and Full YouTube Playlist Player"
-                >
-                  <ListVideo size={15} />
-                  <span>{embedPlaylistMode ? 'SINGLE VIDEO MODE' : 'PLAYLIST PLAYER MODE'}</span>
-                </button>
-                <a
-                  href={YOUTUBE_CHANNEL_DATA.subscribeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="yt-subscribe-btn"
-                >
-                  <Tv size={15} />
-                  <span>SUBSCRIBE ON YOUTUBE</span>
-                  <ExternalLink size={14} />
-                </a>
-              </div>
+              <p className="yt-channel-sub">
+                Stream all <strong>{YOUTUBE_CHANNEL_DATA.videos.length} official Music Videos, Custom Lyric Videos &amp; Channel Releases</strong> — edited and animated by hand by Rob Neilson.
+              </p>
             </div>
 
             {/* Main 16:9 Embedded YouTube Broadcast Theater */}

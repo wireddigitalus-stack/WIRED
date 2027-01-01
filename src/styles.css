@@ -9224,29 +9224,35 @@ a {
 
 .yt-channel-header {
   display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.yt-channel-top-row {
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  gap: 14px 20px;
 }
 
 .yt-channel-identity {
   display: flex;
   align-items: center;
-  gap: 18px;
-  flex: 1;
-  min-width: 280px;
+  gap: 14px;
+  flex: 1 1 320px;
+  min-width: 0;
 }
 
 .yt-avatar-ring {
-  width: 68px;
-  height: 68px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   background: #050507;
   border: 2px solid var(--wired-yellow);
-  box-shadow: 0 0 22px rgba(255, 238, 0, 0.35);
+  box-shadow: 0 0 18px rgba(255, 238, 0, 0.32);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -9263,18 +9269,21 @@ a {
 .yt-channel-meta {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
+  min-width: 0;
 }
 
 .yt-live-badge-row {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
+  flex-wrap: wrap;
 }
 
 .yt-live-pulse-dot {
   width: 8px;
   height: 8px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: #ff2d55;
   box-shadow: 0 0 10px #ff2d55;
@@ -9283,7 +9292,7 @@ a {
 
 .yt-live-kicker {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.65rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   color: var(--wired-yellow);
@@ -9291,17 +9300,23 @@ a {
 
 .yt-channel-title {
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.5vw, 1.95rem);
+  font-size: clamp(1.2rem, 2.1vw, 1.62rem);
   font-weight: 900;
   letter-spacing: 0.02em;
-  line-height: 1.1;
+  line-height: 1.12;
   color: var(--ink-white);
 }
 
 .yt-channel-sub {
-  font-size: 0.88rem;
+  margin: 0;
+  font-size: 0.9rem;
   color: var(--ink-silver);
-  line-height: 1.45;
+  line-height: 1.5;
+}
+
+.yt-channel-sub strong {
+  color: var(--ink-white);
+  font-weight: 600;
 }
 
 .yt-channel-header-actions {
@@ -9309,6 +9324,7 @@ a {
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
 }
 
 .yt-mode-toggle-btn {
@@ -9319,11 +9335,12 @@ a {
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.06em;
-  padding: 11px 15px;
+  padding: 10px 14px;
   border-radius: 12px;
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  white-space: nowrap;
   cursor: pointer;
   transition: all 0.18s ease;
 }

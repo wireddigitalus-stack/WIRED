@@ -14206,6 +14206,387 @@ html[data-winter-frost='on'] .ios-hero-glass-Dock:not(.is-ny-morphing) {
   }
 }
 
+/* ==========================================================================
+   YEAR-ROUND AUTOMATIC SEASONS & HOLIDAYS ENGINE (VIP HALLOWEEN + ALL SEASONS)
+   ========================================================================== */
+
+/* ---- Haunted Glass Nav & Hero Card (Halloween Cobwebs + Rappelling Spider) ---- */
+html[data-season-theme='halloween'] .ios-dynamic-island-nav,
+html[data-season-theme='halloween'] .ios-hero-glass-Dock {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(255, 118, 16, 0.36);
+}
+
+html[data-season-theme='halloween'] .ios-dynamic-island-nav > :not(.frost-glass-overlay),
+html[data-season-theme='halloween'] .ios-hero-glass-Dock > :not(.frost-glass-overlay) {
+  position: relative;
+  z-index: 2;
+}
+
+.halloween-web-strand {
+  stroke: rgba(235, 240, 250, 0.42);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: wiredFrostCrackSpread var(--web-dur, 3.2s) cubic-bezier(0.22, 1, 0.36, 1) var(--web-delay, 1s) forwards;
+}
+
+.halloween-web-strand.is-thin {
+  stroke: rgba(235, 240, 250, 0.28);
+  stroke-width: 0.72;
+}
+
+.halloween-rappelling-spider {
+  transform: translateY(-48px);
+  animation: wiredSpiderDrop 9s cubic-bezier(0.22, 1, 0.36, 1) 2.2s forwards;
+}
+
+@keyframes wiredSpiderDrop {
+  0% {
+    transform: translateY(-48px);
+  }
+  38% {
+    transform: translateY(-10px);
+  }
+  54% {
+    transform: translateY(-14px);
+  }
+  82% {
+    transform: translateY(2px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* ---- Halloween Candle-Flicker Bulbs, Moonlit Mist, Gliding Bats & Embers ---- */
+.wired-holiday-bulb-group.is-candle-flicker .wired-holiday-bulb-halo {
+  animation: wiredCandleFlicker var(--bulb-dur, 3.2s) ease-in-out var(--bulb-delay, 0s) infinite;
+}
+
+@keyframes wiredCandleFlicker {
+  0%, 100% { opacity: 0.94; }
+  22% { opacity: 0.56; }
+  38% { opacity: 0.88; }
+  58% { opacity: 0.42; }
+  78% { opacity: 0.92; }
+}
+
+.halloween-hero-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.halloween-moonlit-mist {
+  position: absolute;
+  left: -12%;
+  right: -12%;
+  bottom: -10px;
+  height: 110px;
+  background:
+    radial-gradient(ellipse 46% 85% at 24% 100%, rgba(120, 62, 180, 0.26) 0%, transparent 72%),
+    radial-gradient(ellipse 48% 90% at 74% 100%, rgba(255, 107, 0, 0.18) 0%, transparent 74%),
+    radial-gradient(ellipse 65% 75% at 50% 100%, rgba(200, 210, 235, 0.12) 0%, transparent 72%);
+  animation: wiredMistDrift 16s ease-in-out infinite alternate;
+}
+
+@keyframes wiredMistDrift {
+  0% { transform: translate3d(-2.5%, 0, 0); opacity: 0.72; }
+  100% { transform: translate3d(2.5%, -6px, 0); opacity: 1; }
+}
+
+.halloween-gliding-bat {
+  position: absolute;
+  color: rgba(14, 14, 20, 0.92);
+  filter: drop-shadow(0 0 8px rgba(255, 120, 0, 0.45));
+  will-change: transform;
+}
+
+.halloween-gliding-bat.dir-ltr {
+  left: -60px;
+  animation: wiredBatGlideLTR var(--bat-dur, 17s) linear var(--bat-delay, 0s) infinite;
+}
+
+.halloween-gliding-bat.dir-rtl {
+  right: -60px;
+  animation: wiredBatGlideRTL var(--bat-dur, 19s) linear var(--bat-delay, 0s) infinite;
+}
+
+.halloween-bat-wings {
+  animation: wiredBatFlap 0.65s ease-in-out infinite alternate;
+}
+
+@keyframes wiredBatFlap {
+  0% { transform: scaleY(1); }
+  100% { transform: scaleY(0.68); }
+}
+
+@keyframes wiredBatGlideLTR {
+  0% { transform: translate3d(0, 0, 0) rotate(-6deg); opacity: 0; }
+  8% { opacity: 0.85; }
+  50% { transform: translate3d(56vw, -22px, 0) rotate(5deg); }
+  92% { opacity: 0.85; }
+  100% { transform: translate3d(114vw, 8px, 0) rotate(-4deg); opacity: 0; }
+}
+
+@keyframes wiredBatGlideRTL {
+  0% { transform: translate3d(0, 0, 0) scaleX(-1) rotate(-6deg); opacity: 0; }
+  8% { opacity: 0.85; }
+  50% { transform: translate3d(-56vw, 18px, 0) scaleX(-1) rotate(5deg); }
+  92% { opacity: 0.85; }
+  100% { transform: translate3d(-114vw, -10px, 0) scaleX(-1) rotate(-4deg); opacity: 0; }
+}
+
+/* ---- Rising Embers (Halloween & Valentine's) ---- */
+.halloween-ember-dot {
+  position: absolute;
+  bottom: -14px;
+  border-radius: 50%;
+  will-change: transform;
+  animation: wiredEmberRise var(--ember-dur, 10s) linear var(--ember-delay, 0s) infinite;
+}
+
+@keyframes wiredEmberRise {
+  0% { transform: translate3d(0, 4vh, 0) scale(0.7); opacity: 0; }
+  12% { opacity: 0.82; }
+  55% { transform: translate3d(var(--ember-sway, 16px), -50vh, 0) scale(1.05); }
+  90% { opacity: 0.55; }
+  100% { transform: translate3d(calc(var(--ember-sway, 16px) * -0.5), -106vh, 0) scale(0.5); opacity: 0; }
+}
+
+/* ---- Halloween Lightning Morph, Bat Explosion & Raven Logo Easter Egg ---- */
+.ios-hero-glass-Dock.is-ny-morphing.morph-theme-halloween {
+  border-color: rgba(255, 107, 0, 0.78);
+  box-shadow:
+    0 26px 68px rgba(0, 0, 0, 0.92),
+    0 0 54px rgba(255, 107, 0, 0.36),
+    inset 0 1px 0 rgba(255, 238, 0, 0.35);
+}
+
+.hero-ny-morph-overlay.morph-theme-halloween .hero-word-ny-white {
+  color: #ffee00;
+  text-shadow:
+    0 2px 0 #050505,
+    4px 6px 0 rgba(5, 5, 5, 0.94),
+    0 0 28px rgba(255, 238, 0, 0.65);
+}
+
+.hero-ny-morph-overlay.morph-theme-halloween .hero-word-ny-yellow {
+  color: #ff6b00;
+  font-size: 0.82em;
+  text-shadow:
+    0 2px 0 #050505,
+    4px 6px 0 rgba(5, 5, 5, 0.94),
+    0 0 34px rgba(255, 107, 0, 0.85);
+}
+
+.halloween-lightning-flash {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 280px;
+  height: 280px;
+  margin-left: -140px;
+  margin-top: -140px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 238, 0, 0.92) 0%,
+    rgba(255, 107, 0, 0.58) 38%,
+    rgba(255, 107, 0, 0) 74%
+  );
+  animation: wiredNyFlashBoom 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.wired-ny-explosion-shard.is-bat-shard {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #09090d;
+  filter: drop-shadow(0 0 8px rgba(255, 120, 0, 0.75));
+}
+
+.wired-ny-countdown-card.is-halloween {
+  border-color: rgba(255, 107, 0, 0.45);
+}
+
+.wired-ny-countdown-card.is-halloween .wired-ny-cd-box strong {
+  color: #ff8c1a;
+  text-shadow: 0 0 16px rgba(255, 107, 0, 0.42);
+}
+
+.wired-ny-settled-card.theme-halloween {
+  border-color: rgba(255, 107, 0, 0.7);
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.88),
+    0 0 36px rgba(255, 107, 0, 0.3);
+}
+
+.wired-ny-settled-card.theme-halloween .wired-ny-settled-year {
+  background: linear-gradient(120deg, #ffee00 0%, #ff6b00 48%, #ffee00 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.wired-holiday-toggle.is-halloween {
+  border-color: rgba(255, 107, 0, 0.58);
+  color: #ff9c38;
+}
+
+.halloween-raven-burst {
+  position: fixed;
+  top: 26px;
+  left: 38px;
+  z-index: 200;
+  pointer-events: none;
+}
+
+.halloween-raven-burst-bat {
+  position: absolute;
+  color: #0a0a0f;
+  filter: drop-shadow(0 0 8px rgba(255, 238, 0, 0.65));
+  animation: wiredRavenBurstFly var(--rb-dur, 1.8s) cubic-bezier(0.16, 0.78, 0.32, 1) var(--rb-delay, 0s) forwards;
+}
+
+@keyframes wiredRavenBurstFly {
+  0% { transform: translate3d(0, 0, 0) scale(0.4); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translate3d(var(--rb-tx, 16vw), var(--rb-ty, 12vh), 0) scale(1.1); opacity: 0; }
+}
+
+/* ---- July 4th Architectural Sparkler Fireworks + Memorial Day / St. Pat's Starlight ---- */
+.seasonal-fireworks-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.seasonal-fw-shell {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  animation: wiredFwShell var(--fw-dur, 4.8s) ease-out var(--fw-delay, 0s) infinite;
+}
+
+.seasonal-fw-ray {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 46px;
+  height: 2px;
+  border-radius: 999px;
+  transform-origin: 0% 50%;
+  background: linear-gradient(90deg, transparent 0%, var(--fw-color, #ffee00) 75%, #ffffff 100%);
+  box-shadow: 0 0 8px var(--fw-color, #ffee00);
+  transform: rotate(var(--ray-deg, 0deg)) scaleX(0);
+  animation: wiredFwRayBurst var(--fw-dur, 4.8s) cubic-bezier(0.12, 0.8, 0.25, 1) var(--fw-delay, 0s) infinite;
+}
+
+@keyframes wiredFwShell {
+  0%, 10% { opacity: 0; transform: scale(0.3); }
+  22% { opacity: 0.95; transform: scale(1); }
+  60% { opacity: 0.22; transform: scale(1.35) translateY(14px); }
+  100% { opacity: 0; transform: scale(1.4) translateY(20px); }
+}
+
+@keyframes wiredFwRayBurst {
+  0%, 10% { transform: rotate(var(--ray-deg, 0deg)) scaleX(0.05); opacity: 0; }
+  24% { transform: rotate(var(--ray-deg, 0deg)) scaleX(1); opacity: 1; }
+  58% { transform: rotate(var(--ray-deg, 0deg)) scaleX(0.25) translateX(48px); opacity: 0; }
+  100% { transform: rotate(var(--ray-deg, 0deg)) scaleX(0); opacity: 0; }
+}
+
+.seasonal-starlight-dot {
+  position: absolute;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.65);
+  animation: wiredStarTwinkle var(--star-dur, 3.6s) ease-in-out var(--star-delay, 0s) infinite;
+}
+
+@keyframes wiredStarTwinkle {
+  0%, 100% { opacity: 0.14; transform: scale(0.75); }
+  50% { opacity: 0.92; transform: scale(1.35); }
+}
+
+/* ---- Appalachian Summer Fireflies (Bristol / Blue Ridge Night) ---- */
+.seasonal-firefly-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #ffee00 45%, rgba(255, 238, 0, 0) 76%);
+  box-shadow: 0 0 14px rgba(255, 238, 0, 0.8);
+  will-change: transform, opacity;
+  animation:
+    wiredFireflyDrift var(--ff-dur, 7s) ease-in-out var(--ff-delay, 0s) infinite alternate,
+    wiredFireflyPulse var(--ff-pulse, 3s) ease-in-out var(--ff-delay, 0s) infinite;
+}
+
+@keyframes wiredFireflyDrift {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(var(--ff-dx, 24px), var(--ff-dy, -18px), 0); }
+}
+
+@keyframes wiredFireflyPulse {
+  0%, 100% { opacity: 0.12; }
+  45% { opacity: 0.92; }
+}
+
+/* ---- Spring Blossom Petals & Autumn Falling Leaves ---- */
+.seasonal-spring-petal {
+  position: absolute;
+  top: -16px;
+  border-radius: 75% 15% 75% 15%;
+  opacity: 0.62;
+  will-change: transform;
+  animation: wiredPetalDrift var(--petal-dur, 13s) linear var(--petal-delay, 0s) infinite;
+}
+
+@keyframes wiredPetalDrift {
+  0% { transform: translate3d(0, -4vh, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.66; }
+  50% { transform: translate3d(var(--petal-sway, 34px), 52vh, 0) rotate(calc(var(--petal-rot, 240deg) * 0.5)); }
+  90% { opacity: 0.55; }
+  100% { transform: translate3d(calc(var(--petal-sway, 34px) * 1.4), 106vh, 0) rotate(var(--petal-rot, 240deg)); opacity: 0; }
+}
+
+.seasonal-autumn-leaf {
+  position: absolute;
+  top: -20px;
+  border-radius: 80% 10% 80% 10%;
+  box-shadow: 0 0 8px rgba(234, 88, 12, 0.25);
+  will-change: transform;
+  animation: wiredLeafTumble var(--leaf-dur, 12s) linear var(--leaf-delay, 0s) infinite;
+}
+
+@keyframes wiredLeafTumble {
+  0% { transform: translate3d(0, -4vh, 0) rotate3d(1, 0.6, 0.3, 0deg); opacity: 0; }
+  10% { opacity: 0.85; }
+  50% { transform: translate3d(var(--leaf-sway, 26px), 52vh, 0) rotate3d(1, 0.8, 0.4, calc(var(--leaf-rot, 360deg) * 0.5)); }
+  90% { opacity: 0.78; }
+  100% { transform: translate3d(calc(var(--leaf-sway, 26px) * -0.4), 106vh, 0) rotate3d(0.8, 1, 0.5, var(--leaf-rot, 360deg)); opacity: 0; }
+}
+
+/* Subtle seasonal rim accents on the floating glass nav */
+html[data-season-theme='autumn'] .ios-dynamic-island-nav,
+html[data-season-theme='thanksgiving'] .ios-dynamic-island-nav {
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+html[data-season-theme='valentines'] .ios-dynamic-island-nav {
+  border-color: rgba(244, 63, 94, 0.36);
+}
+
+html[data-season-theme='stpatricks'] .ios-dynamic-island-nav {
+  border-color: rgba(16, 185, 129, 0.38);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .wired-holiday-bulb-halo,
   .wired-holiday-bulb-glass,
@@ -14223,12 +14604,27 @@ html[data-winter-frost='on'] .ios-hero-glass-Dock:not(.is-ny-morphing) {
   .frost-bloom-patch,
   .frost-rime-spot,
   .frost-crack-line,
-  .frost-crack-shadow {
+  .frost-crack-shadow,
+  .halloween-web-strand,
+  .halloween-rappelling-spider,
+  .halloween-gliding-bat,
+  .halloween-bat-wings,
+  .halloween-moonlit-mist,
+  .halloween-ember-dot,
+  .halloween-lightning-flash,
+  .seasonal-fw-shell,
+  .seasonal-fw-ray,
+  .seasonal-starlight-dot,
+  .seasonal-firefly-dot,
+  .seasonal-spring-petal,
+  .seasonal-autumn-leaf {
     animation: none !important;
   }
   .wired-holiday-snow-layer,
   .wired-ny-confetti-layer,
-  .wired-ny-explosion-layer {
+  .wired-ny-explosion-layer,
+  .halloween-hero-atmosphere,
+  .seasonal-fireworks-stage {
     display: none;
   }
 }

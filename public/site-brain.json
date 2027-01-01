@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2027-01-01T01:34:51.336Z",
+  "generatedAt": "2027-01-01T03:17:39.616Z",
   "masterDocPath": "BRAIN.md",
   "healthStatus": {
     "overall": "HEALTHY",
@@ -88,7 +88,7 @@
     "caseStudiesCount": 3,
     "legendsCount": 34,
     "featuredVideosCount": 4,
-    "snapshotsCount": 8
+    "snapshotsCount": 9
   },
   "knowledgeTree": [
     {
@@ -567,8 +567,8 @@
       {
         "file": "src/components/AdminDashboardView.jsx",
         "name": "AdminDashboardView.jsx",
-        "lines": 2509,
-        "sizeKb": 98.8
+        "lines": 2616,
+        "sizeKb": 103.1
       },
       {
         "file": "src/components/AiSeoDashboardShowcase.jsx",
@@ -651,8 +651,8 @@
       {
         "file": "src/components/SpiralHero.jsx",
         "name": "SpiralHero.jsx",
-        "lines": 261,
-        "sizeKb": 10.9
+        "lines": 280,
+        "sizeKb": 12.1
       },
       {
         "file": "src/components/VideoLightboxModal.jsx",
@@ -698,6 +698,12 @@
       }
     ],
     "utils": [
+      {
+        "file": "src/utils/seasonalEngine.js",
+        "name": "seasonalEngine.js",
+        "lines": 355,
+        "sizeKb": 10.5
+      },
       {
         "file": "src/utils/telemetry.js",
         "name": "telemetry.js",
@@ -753,12 +759,63 @@
       {
         "file": "src/styles.css",
         "name": "styles.css",
-        "lines": 14237,
-        "sizeKb": 281.6
+        "lines": 14633,
+        "sizeKb": 293.3
       }
     ]
   },
   "snapshots": [
+    {
+      "id": "snap-20270101-031254",
+      "label": "pre-seasonal-engine",
+      "createdAt": "2027-01-01T03:12:54.311Z",
+      "filesCount": 43,
+      "files": [
+        "BRAIN.md",
+        "AGENTS.md",
+        ".cursorrules",
+        "index.html",
+        "package.json",
+        "vite.config.js",
+        "vercel.json",
+        "src/App.jsx",
+        "src/components/AdminDashboardView.jsx",
+        "src/components/AiSeoDashboardShowcase.jsx",
+        "src/components/BlogView.jsx",
+        "src/components/BodyCtaContactCard.jsx",
+        "src/components/ContactModal.jsx",
+        "src/components/FrostGlassOverlay.jsx",
+        "src/components/HolidayAtmosphere.jsx",
+        "src/components/LegendsWall.jsx",
+        "src/components/MobileMore.jsx",
+        "src/components/SeoPageIntro.jsx",
+        "src/components/SeoSiteTreeAuthority.jsx",
+        "src/components/Since1999Section.jsx",
+        "src/components/SiteBrainAdminTab.jsx",
+        "src/components/SmartLogo.jsx",
+        "src/components/SpiralHero.jsx",
+        "src/components/VideoLightboxModal.jsx",
+        "src/components/VideoProductionView.jsx",
+        "src/components/WebCreationView.jsx",
+        "src/components/WebsiteAiGraderCard.jsx",
+        "src/components/WiredOrbChatbot.jsx",
+        "src/components/WorkScreeningRoom.jsx",
+        "src/components/YellowFooter.jsx",
+        "src/data/blogPosts.js",
+        "src/data/seoPages.js",
+        "src/data/wiredData.js",
+        "src/main.jsx",
+        "src/styles.css",
+        "src/utils/telemetry.js",
+        "src/utils/useIsMobile.js",
+        "src/utils/websiteDiagnostic.js",
+        "src/utils/wired64Brain.js",
+        "scripts/brain-snapshot.mjs",
+        "scripts/build-brain.mjs",
+        "scripts/prerender.mjs",
+        "scripts/test-wired64.mjs"
+      ]
+    },
     {
       "id": "snap-20261219-011346",
       "label": "pre-dec-2026-blog-series",
@@ -1090,6 +1147,11 @@
   ],
   "recentCommits": [
     {
+      "hash": "ed0d334",
+      "date": "2026-12-31",
+      "subject": "Add realistic spreading ice cracks, frost spotting, and winter icing overlay to glass nav and hero card"
+    },
+    {
       "hash": "daaee74",
       "date": "2026-12-31",
       "subject": "Add Jeffrey NOTHING 'All Or Nothing' Official Lyric Video to top 12 Video Library grid"
@@ -1158,11 +1220,6 @@
       "hash": "3a67530",
       "date": "2026-10-29",
       "subject": "Complete final Tri-Cities SEO/GEO polish across all 17 routes, llms.txt pricing, OfferCatalog & FAQPage schemas"
-    },
-    {
-      "hash": "35a5b73",
-      "date": "2026-10-29",
-      "subject": "Update Since 1999 about copy with new Bristol & Google/AI discovery messaging"
     }
   ]
 }

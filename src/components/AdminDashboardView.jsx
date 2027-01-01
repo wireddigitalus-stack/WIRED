@@ -37,6 +37,11 @@ import {
 import { BRAND_INFO } from '../data/wiredData';
 import SiteBrainAdminTab from './SiteBrainAdminTab';
 import {
+  SEASONAL_CATALOG,
+  resolveActiveSeason,
+  setOwnerPreviewOverride
+} from '../utils/seasonalEngine';
+import {
   AI_ENGINE_SHARE,
   SUPABASE_PROJECT_URL,
   SUPABASE_SQL_SCHEMA,
@@ -1519,6 +1524,108 @@ export default function AdminDashboardView({ onExitDashboard }) {
                     ))
                   )}
                 </div>
+              </div>
+            </div>
+
+            {/* SEASONAL & HOLIDAY ENGINE — LIVE EST STATUS + 1-CLICK PREVIEW LAUNCHER */}
+            <div className="wos-glass-panel" style={{ marginTop: '18px' }}>
+              <div className="wos-panel-head" style={{ flexWrap: 'wrap', gap: '12px' }}>
+                <div>
+                  <span className="wos-panel-kicker">
+                    <Sparkles size={13} /> AUTOMATIC SEASONS &amp; HOLIDAYS ENGINE (US EASTERN TIME)
+                  </span>
+                  <h3 style={{ marginTop: '4px' }}>
+                    Live Seasonal Graphics Studio &amp; 1-Click Preview
+                  </h3>
+                  <p style={{ fontSize: '0.84rem', color: 'rgba(255,255,255,0.68)', marginTop: '4px' }}>
+                    Currently Active:{' '}
+                    <strong style={{ color: '#FFEE00' }}>
+                      {resolveActiveSeason().label || 'OFF'}
+                    </strong>{' '}
+                    {resolveActiveSeason().isPreview
+                      ? '(Owner Preview Override Active)'
+                      : '(Automatic EST/EDT Calendar)'}
+                  </p>
+                </div>
+                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    className="wos-mini-btn"
+                    onClick={() => {
+                      setOwnerPreviewOverride('auto');
+                      onExitDashboard();
+                    }}
+                  >
+                    AUTO (LIVE CALENDAR)
+                  </button>
+                  <button
+                    type="button"
+                    className="wos-mini-btn"
+                    onClick={() => {
+                      setOwnerPreviewOverride('off');
+                      onExitDashboard();
+                    }}
+                  >
+                    TURN ALL FX OFF
+                  </button>
+                </div>
+              </div>
+
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(210px, 1fr))',
+                  gap: '10px',
+                  marginTop: '14px'
+                }}
+              >
+                {SEASONAL_CATALOG.map((item) => {
+                  const activeNow = resolveActiveSeason().id === item.id;
+                  const isVip = item.id === 'halloween';
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => {
+                        setOwnerPreviewOverride(item.id);
+                        onExitDashboard();
+                      }}
+                      style={{
+                        textAlign: 'left',
+                        padding: '12px 14px',
+                        borderRadius: '14px',
+                        border: activeNow
+                          ? '1.5px solid #FFEE00'
+                          : isVip
+                            ? '1px solid rgba(255, 107, 0, 0.55)'
+                            : '1px solid rgba(255, 255, 255, 0.12)',
+                        background: activeNow
+                          ? 'rgba(255, 238, 0, 0.1)'
+                          : isVip
+                            ? 'rgba(255, 107, 0, 0.08)'
+                            : 'rgba(255, 255, 255, 0.03)',
+                        color: '#ffffff',
+                        cursor: 'pointer',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '4px'
+                      }}
+                    >
+                      <span
+                        style={{
+                          fontSize: '0.62rem',
+                          fontFamily: 'var(--font-mono)',
+                          fontWeight: 800,
+                          letterSpacing: '0.1em',
+                          color: isVip ? '#FF8C1A' : '#FFEE00'
+                        }}
+                      >
+                        {item.badge} • {item.window}
+                      </span>
+                      <span style={{ fontSize: '0.86rem', fontWeight: 700 }}>{item.label}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>

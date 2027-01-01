@@ -2,6 +2,7 @@ import React, { useState, lazy, Suspense } from 'react';
 import { Sparkles } from 'lucide-react';
 
 const FrostGlassOverlay = lazy(() => import('./FrostGlassOverlay'));
+const HalloweenWebOverlay = lazy(() => import('./seasonal/themes/HalloweenWebOverlay'));
 
 /**
  * Generates a clean, smooth, razor-sharp Tim Burton optical swirl ribbon path.
@@ -43,11 +44,15 @@ export default function SpiralHero({ onScrollToSection, onNavigateTab, seasonalH
   };
 
   const seasonalPhase = seasonalHero?.phase || 'off';
+  const glassOverlay = seasonalHero?.glassOverlay || null;
+  const morphTheme = seasonalHero?.morphTheme || 'newyear';
+  const morphLeft = seasonalHero?.morphLeft || 'HAPPY';
+  const morphRight = seasonalHero?.morphRight || '2027';
   const isMorphHero = seasonalPhase === 'morph-hero';
   const isCountdown = seasonalPhase === 'countdown';
-  const isSettled2027 = seasonalPhase === 'settled-2027';
+  const isSettledHoliday = seasonalPhase === 'settled-holiday' || seasonalPhase === 'settled-2027';
   const countdown = seasonalHero?.countdown;
-  const isNewYearReached = Boolean(seasonalHero?.isNewYearReached);
+  const isHolidayDay = Boolean(seasonalHero?.isHolidayDay ?? seasonalHero?.isNewYearReached);
 
   return (
     <section
@@ -117,14 +122,21 @@ export default function SpiralHero({ onScrollToSection, onNavigateTab, seasonalH
 
         {/* Center Stage Lockup: Pure Iconic WIRED ⚡ DIGITAL + creative + intelligent + fast */}
         <div className="site-banner-center-content">
-          <div className={`ios-hero-glass-Dock${isMorphHero ? ' is-ny-morphing' : ''}`}>
-            {seasonalPhase !== 'off' && (
+          <div
+            className={`ios-hero-glass-Dock${isMorphHero ? ` is-ny-morphing morph-theme-${morphTheme}` : ''}`}
+          >
+            {glassOverlay === 'frost' && (
               <Suspense fallback={null}>
                 <FrostGlassOverlay variant="hero" />
               </Suspense>
             )}
+            {glassOverlay === 'halloween' && (
+              <Suspense fallback={null}>
+                <HalloweenWebOverlay variant="hero" />
+              </Suspense>
+            )}
             <h1
-              className={`hero-title-lockup${isMorphHero ? ' is-morph-2027' : ''}`}
+              className={`hero-title-lockup${isMorphHero ? ` is-morph-2027 morph-theme-${morphTheme}` : ''}`}
               onClick={triggerSurge}
               title="Click for High-Voltage Surge"
             >
@@ -147,9 +159,9 @@ export default function SpiralHero({ onScrollToSection, onNavigateTab, seasonalH
                 <span className="hero-word">DIGITAL</span>
               </span>
 
-              {/* Visual-only morph overlay: flashes into blazing HAPPY ⚡ 2027, then morphs right back */}
-              <span className="hero-ny-morph-overlay" aria-hidden="true">
-                <span className="hero-word hero-word-ny-white">HAPPY</span>
+              {/* Visual-only morph overlay: flashes into HAPPY ⚡ 2027 / HAPPY ⚡ HALLOWEEN / HAPPY ⚡ JULY 4TH */}
+              <span className={`hero-ny-morph-overlay morph-theme-${morphTheme}`} aria-hidden="true">
+                <span className="hero-word hero-word-ny-white">{morphLeft}</span>
                 <span className="hero-bolt-wrapper hero-bolt-ny">
                   <svg viewBox="0 0 68 136" className="hero-lightning-svg">
                     <polygon
@@ -158,13 +170,13 @@ export default function SpiralHero({ onScrollToSection, onNavigateTab, seasonalH
                     />
                     <polygon
                       points="42,2 6,74 32,74 20,134 64,56 36,56"
-                      fill="#FFEE00"
+                      fill={morphTheme === 'halloween' ? '#FF6B00' : '#FFEE00'}
                       stroke="#050505"
                       strokeWidth="2.5"
                     />
                   </svg>
                 </span>
-                <span className="hero-word hero-word-ny-yellow">2027</span>
+                <span className="hero-word hero-word-ny-yellow">{morphRight}</span>
               </span>
             </h1>
 
@@ -178,20 +190,20 @@ export default function SpiralHero({ onScrollToSection, onNavigateTab, seasonalH
             </div>
           </div>
 
-          {/* Bigger Live 2027 EST Countdown / Final Settled HAPPY 2027 Slot Directly Under Hero Card */}
-          {(isCountdown || isSettled2027) && (
+          {/* Bigger Live Countdown / Final Settled Holiday Card Directly Under Hero Card */}
+          {(isCountdown || (isSettledHoliday && seasonalHero?.settledHighlight)) && (
             <div className="hero-seasonal-slot">
               {isCountdown && countdown && (
                 <button
                   type="button"
-                  className="wired-ny-countdown-card"
+                  className={`wired-ny-countdown-card${morphTheme === 'halloween' ? ' is-halloween' : ''}`}
                   onClick={() => seasonalHero?.onAction?.()}
-                  title="Click to preview the Happy 2027 explosion & confetti celebration"
+                  title="Click to preview the holiday celebration animation"
                 >
                   <span className="wired-ny-cd-kicker">
                     <Sparkles size={13} className="wired-ny-countdown-icon" />
-                    <span>COUNTDOWN TO 2027</span>
-                    <span className="wired-ny-cd-tz">EST</span>
+                    <span>{seasonalHero?.countdownLabel || 'COUNTDOWN TO 2027'}</span>
+                    <span className="wired-ny-cd-tz">{seasonalHero?.countdownTz || 'EST'}</span>
                   </span>
                   <span className="wired-ny-cd-units">
                     <span className="wired-ny-cd-box">
@@ -217,23 +229,30 @@ export default function SpiralHero({ onScrollToSection, onNavigateTab, seasonalH
                 </button>
               )}
 
-              {isSettled2027 && (
+              {isSettledHoliday && seasonalHero?.settledHighlight && (
                 <button
                   type="button"
-                  className="wired-ny-settled-card"
+                  className={`wired-ny-settled-card theme-${seasonalHero?.seasonId || 'newyear'}`}
                   onClick={() => seasonalHero?.onAction?.()}
+                  disabled={!seasonalHero?.onAction}
                   title={
-                    isNewYearReached
-                      ? 'Click to replay the Happy 2027 celebration'
-                      : 'Click to return to the live 2027 EST countdown'
+                    seasonalHero?.onAction
+                      ? isHolidayDay
+                        ? 'Click to replay the celebration'
+                        : 'Click to return to the live countdown'
+                      : undefined
                   }
                 >
                   <Sparkles size={18} className="wired-ny-sparkle-icon" />
                   <span className="wired-ny-settled-copy">
-                    <span className="wired-ny-settled-kicker">HAPPY NEW YEAR</span>
-                    <span className="wired-ny-settled-year">2027</span>
+                    {seasonalHero?.settledKicker && (
+                      <span className="wired-ny-settled-kicker">{seasonalHero.settledKicker}</span>
+                    )}
+                    <span className="wired-ny-settled-year">{seasonalHero.settledHighlight}</span>
                   </span>
-                  {!isNewYearReached && <span className="wired-ny-preview-tag">PREVIEW</span>}
+                  {!isHolidayDay && seasonalHero?.onAction && (
+                    <span className="wired-ny-preview-tag">PREVIEW</span>
+                  )}
                   <Sparkles size={18} className="wired-ny-sparkle-icon delay" />
                 </button>
               )}

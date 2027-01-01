@@ -30,8 +30,9 @@ const AdminDashboardView = lazy(() => import('./components/AdminDashboardView'))
 const VideoLightboxModal = lazy(() => import('./components/VideoLightboxModal'));
 const ContactModal = lazy(() => import('./components/ContactModal'));
 const BlogView = lazy(() => import('./components/BlogView'));
-const HolidayAtmosphere = lazy(() => import('./components/HolidayAtmosphere'));
+const SeasonalAtmosphere = lazy(() => import('./components/seasonal/SeasonalAtmosphere'));
 const FrostGlassOverlay = lazy(() => import('./components/FrostGlassOverlay'));
+const HalloweenWebOverlay = lazy(() => import('./components/seasonal/themes/HalloweenWebOverlay'));
 
 export default function App() {
   const [activeTab, setActiveTab] = useState(() => {
@@ -229,16 +230,26 @@ export default function App() {
          ==================================================================== */}
       <header className={`ios-burton-header-wrap ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="ios-dynamic-island-nav">
-          {seasonalHero && seasonalHero.phase !== 'off' && (
+          {seasonalHero?.glassOverlay === 'frost' && (
             <Suspense fallback={null}>
               <FrostGlassOverlay variant="nav" />
+            </Suspense>
+          )}
+          {seasonalHero?.glassOverlay === 'halloween' && (
+            <Suspense fallback={null}>
+              <HalloweenWebOverlay variant="nav" />
             </Suspense>
           )}
           {/* Left: Raven Emblem + WIRED ⚡ DIGITAL */}
           <button
             type="button"
             className="island-brand-pill"
-            onClick={() => handleNavigateTab('home')}
+            onClick={() => {
+              if (seasonalHero?.seasonId === 'halloween') {
+                window.dispatchEvent(new CustomEvent('wd-raven-click'));
+              }
+              handleNavigateTab('home');
+            }}
             aria-label="Wired Digital Home"
           >
             <div className="island-raven-ring">
@@ -419,7 +430,7 @@ export default function App() {
               <div className="home-hero-stage-wrap">
                 {deferredReady && (
                   <Suspense fallback={null}>
-                    <HolidayAtmosphere onHeroStateChange={setSeasonalHero} />
+                    <SeasonalAtmosphere onHeroStateChange={setSeasonalHero} />
                   </Suspense>
                 )}
                 <SpiralHero

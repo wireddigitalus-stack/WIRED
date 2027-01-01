@@ -470,7 +470,7 @@ export default function YellowFooter({ onOpenContact, onNavigateTab }) {
                 }
               }}
             >
-              © MMXXVI WIRED DIGITAL LLC • EST. 1999 • BRISTOL VA/TN &amp; GLOBAL
+              © MMXXVII WIRED DIGITAL LLC • EST. 1999 • BRISTOL VA/TN &amp; GLOBAL
             </p>
           </div>
         </div>

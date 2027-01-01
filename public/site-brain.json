@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2027-01-01T04:19:08.262Z",
+  "generatedAt": "2027-01-01T14:46:00.752Z",
   "masterDocPath": "BRAIN.md",
   "healthStatus": {
     "overall": "HEALTHY",
@@ -1147,6 +1147,11 @@
   ],
   "recentCommits": [
     {
+      "hash": "97f6ad7",
+      "date": "2026-12-31",
+      "subject": "Scale HAPPY HALLOWEEN and HAPPY JULY 4TH morph overlays cleanly inside hero glass dock"
+    },
+    {
       "hash": "8063918",
       "date": "2026-12-31",
       "subject": "Upgrade Halloween flyers to larger articulated Gothic Bats & Tim Burton Ravens with true SVG wingbeats"
@@ -1215,11 +1220,6 @@
       "hash": "0d4eeee",
       "date": "2026-12-18",
       "subject": "Publish 4 approved Nov-Dec 2026 blog posts (GEO, AI Advancements, Web Speed, Holiday Thank-You) with custom 16:9 artwork"
-    },
-    {
-      "hash": "993313d",
-      "date": "2026-10-31",
-      "subject": "Update Video Production page headline to VIDEO PRODUCTION FOR LEGENDS"
     }
   ]
 }

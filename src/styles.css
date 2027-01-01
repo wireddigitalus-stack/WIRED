@@ -14001,17 +14001,129 @@ a.mobile-nav-item {
   }
 }
 
-/* ---- Slowly Hazing Winter Frost on Top Glass Nav & Hero Glass Card ---- */
+/* ---- Slowly Hazing Winter Frost + Real Cracks & Spotting on Top Glass Nav & Hero Card ---- */
 html[data-winter-frost='on'] .ios-dynamic-island-nav,
 html[data-winter-frost='on'] .ios-hero-glass-Dock {
   position: relative;
   overflow: hidden;
 }
 
-html[data-winter-frost='on'] .ios-dynamic-island-nav > *,
-html[data-winter-frost='on'] .ios-hero-glass-Dock > * {
+html[data-winter-frost='on'] .ios-dynamic-island-nav > :not(.frost-glass-overlay),
+html[data-winter-frost='on'] .ios-hero-glass-Dock > :not(.frost-glass-overlay) {
   position: relative;
   z-index: 2;
+}
+
+.frost-glass-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.frost-edge-svg {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 240px;
+  max-width: 44%;
+}
+
+.frost-edge-svg.nav-left {
+  left: 0;
+}
+
+.frost-edge-svg.nav-right {
+  right: 0;
+}
+
+.frost-top-rim-svg {
+  position: absolute;
+  top: 0;
+  left: 16%;
+  width: 68%;
+  height: 26px;
+}
+
+.frost-corner-svg {
+  position: absolute;
+  top: 0;
+  width: 210px;
+  height: 110px;
+  max-width: 46%;
+}
+
+.frost-corner-svg.hero-tl {
+  left: 0;
+}
+
+.frost-corner-svg.hero-tr {
+  right: 0;
+}
+
+.frost-bloom-patch {
+  opacity: 0;
+  animation: wiredWinterFrostCreep 14s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
+}
+
+.frost-rime-spot {
+  opacity: 0;
+  animation: wiredFrostSpotBloom 4.2s ease-out var(--spot-delay, 2s) forwards;
+}
+
+.frost-crack-line {
+  stroke: rgba(232, 246, 255, 0.72);
+  stroke-width: 1.05;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: wiredFrostCrackSpread var(--crack-dur, 5s) cubic-bezier(0.2, 0.85, 0.3, 1) var(--crack-delay, 2.5s) forwards;
+}
+
+.frost-crack-shadow {
+  stroke: rgba(0, 6, 16, 0.55);
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: wiredFrostCrackSpread var(--crack-dur, 5s) cubic-bezier(0.2, 0.85, 0.3, 1) var(--crack-delay, 2.5s) forwards;
+}
+
+.frost-crack-group.is-thin .frost-crack-line {
+  stroke: rgba(226, 244, 255, 0.56);
+  stroke-width: 0.72;
+}
+
+.frost-crack-group.is-thin .frost-crack-shadow {
+  stroke-width: 0.95;
+  stroke: rgba(0, 6, 16, 0.42);
+}
+
+@keyframes wiredFrostCrackSpread {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0.1;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes wiredFrostSpotBloom {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: var(--spot-op, 0.55);
+  }
 }
 
 /* Slowly creeping frosted ice-crystal haze around the top rim & glass corners */
@@ -14107,7 +14219,11 @@ html[data-winter-frost='on'] .ios-hero-glass-Dock:not(.is-ny-morphing) {
   html[data-winter-frost='on'] .ios-dynamic-island-nav::before,
   html[data-winter-frost='on'] .ios-dynamic-island-nav::after,
   html[data-winter-frost='on'] .ios-hero-glass-Dock::before,
-  html[data-winter-frost='on'] .ios-hero-glass-Dock::after {
+  html[data-winter-frost='on'] .ios-hero-glass-Dock::after,
+  .frost-bloom-patch,
+  .frost-rime-spot,
+  .frost-crack-line,
+  .frost-crack-shadow {
     animation: none !important;
   }
   .wired-holiday-snow-layer,

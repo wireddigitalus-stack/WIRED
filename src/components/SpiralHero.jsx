@@ -1,5 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { Sparkles } from 'lucide-react';
+
+const FrostGlassOverlay = lazy(() => import('./FrostGlassOverlay'));
 
 /**
  * Generates a clean, smooth, razor-sharp Tim Burton optical swirl ribbon path.
@@ -116,6 +118,11 @@ export default function SpiralHero({ onScrollToSection, onNavigateTab, seasonalH
         {/* Center Stage Lockup: Pure Iconic WIRED ⚡ DIGITAL + creative + intelligent + fast */}
         <div className="site-banner-center-content">
           <div className={`ios-hero-glass-Dock${isMorphHero ? ' is-ny-morphing' : ''}`}>
+            {seasonalPhase !== 'off' && (
+              <Suspense fallback={null}>
+                <FrostGlassOverlay variant="hero" />
+              </Suspense>
+            )}
             <h1
               className={`hero-title-lockup${isMorphHero ? ' is-morph-2027' : ''}`}
               onClick={triggerSurge}

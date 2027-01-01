@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2027-01-01T00:19:38.041Z",
+  "generatedAt": "2027-01-01T01:34:51.336Z",
   "masterDocPath": "BRAIN.md",
   "healthStatus": {
     "overall": "HEALTHY",
@@ -595,6 +595,12 @@
         "sizeKb": 8
       },
       {
+        "file": "src/components/FrostGlassOverlay.jsx",
+        "name": "FrostGlassOverlay.jsx",
+        "lines": 203,
+        "sizeKb": 9.8
+      },
+      {
         "file": "src/components/HolidayAtmosphere.jsx",
         "name": "HolidayAtmosphere.jsx",
         "lines": 565,
@@ -645,8 +651,8 @@
       {
         "file": "src/components/SpiralHero.jsx",
         "name": "SpiralHero.jsx",
-        "lines": 254,
-        "sizeKb": 10.6
+        "lines": 261,
+        "sizeKb": 10.9
       },
       {
         "file": "src/components/VideoLightboxModal.jsx",
@@ -747,8 +753,8 @@
       {
         "file": "src/styles.css",
         "name": "styles.css",
-        "lines": 14121,
-        "sizeKb": 279.6
+        "lines": 14237,
+        "sizeKb": 281.6
       }
     ]
   },
@@ -1084,6 +1090,11 @@
   ],
   "recentCommits": [
     {
+      "hash": "daaee74",
+      "date": "2026-12-31",
+      "subject": "Add Jeffrey NOTHING 'All Or Nothing' Official Lyric Video to top 12 Video Library grid"
+    },
+    {
       "hash": "5ae08dc",
       "date": "2026-12-31",
       "subject": "Clean up Video Library header layout into sleek 2-row studio deck bar on Video Production page"
@@ -1152,11 +1163,6 @@
       "hash": "35a5b73",
       "date": "2026-10-29",
       "subject": "Update Since 1999 about copy with new Bristol & Google/AI discovery messaging"
-    },
-    {
-      "hash": "0f306fc",
-      "date": "2026-10-28",
-      "subject": "Remove technical GOOGLE SITELINKS & AI GEO ARCHITECTURE bar from public pages"
     }
   ]
 }

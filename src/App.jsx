@@ -31,6 +31,7 @@ const VideoLightboxModal = lazy(() => import('./components/VideoLightboxModal'))
 const ContactModal = lazy(() => import('./components/ContactModal'));
 const BlogView = lazy(() => import('./components/BlogView'));
 const HolidayAtmosphere = lazy(() => import('./components/HolidayAtmosphere'));
+const FrostGlassOverlay = lazy(() => import('./components/FrostGlassOverlay'));
 
 export default function App() {
   const [activeTab, setActiveTab] = useState(() => {
@@ -228,6 +229,11 @@ export default function App() {
          ==================================================================== */}
       <header className={`ios-burton-header-wrap ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="ios-dynamic-island-nav">
+          {seasonalHero && seasonalHero.phase !== 'off' && (
+            <Suspense fallback={null}>
+              <FrostGlassOverlay variant="nav" />
+            </Suspense>
+          )}
           {/* Left: Raven Emblem + WIRED ⚡ DIGITAL */}
           <button
             type="button"

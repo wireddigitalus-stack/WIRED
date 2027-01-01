@@ -722,7 +722,7 @@ export const YOUTUBE_CHANNEL_DATA = {
       id: 'lyric-videos',
       playlistId: 'PLG_ZQTV-zvR_o_S7rJLwTRgSDB5Nd02Ub',
       label: 'Lyric Videos by WIRED ϟ DIGITAL',
-      shortLabel: 'LYRIC VIDEOS (19)',
+      shortLabel: 'LYRIC VIDEOS (20)',
       description: 'Custom-animated official lyric videos and kinetic typography worlds for iconic artists & labels.'
     },
     {
@@ -849,6 +849,16 @@ export const YOUTUBE_CHANNEL_DATA = {
       badge: 'OFFICIAL LYRIC VIDEO',
       views: '152K+ Views',
       duration: '3:56',
+      playlistId: 'PLG_ZQTV-zvR_o_S7rJLwTRgSDB5Nd02Ub'
+    },
+    {
+      videoId: '772EwmHlV-4',
+      title: 'JEFFREY NOTHING - All Or Nothing (Official Lyric Video)',
+      artist: 'Jeffrey NOTHING',
+      category: 'lyric-videos',
+      badge: 'OFFICIAL LYRIC VIDEO',
+      views: 'Official Release',
+      duration: 'Lyric Video',
       playlistId: 'PLG_ZQTV-zvR_o_S7rJLwTRgSDB5Nd02Ub'
     },
     {

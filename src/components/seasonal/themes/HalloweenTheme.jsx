@@ -49,14 +49,14 @@ for (let s = 0; s < SWAG_COUNT; s++) {
   }
 }
 
-// Gliding bat & raven silhouettes drifting across the Tim Burton swirl hero
-const GLIDING_BATS = [
-  { id: 0, top: '14%', size: 30, dur: 15, delay: -2, dir: 'ltr', mobileHidden: false },
-  { id: 1, top: '26%', size: 22, dur: 19, delay: -8, dir: 'rtl', mobileHidden: false },
-  { id: 2, top: '58%', size: 26, dur: 17, delay: -12, dir: 'ltr', mobileHidden: false },
-  { id: 3, top: '70%', size: 19, dur: 22, delay: -5, dir: 'rtl', mobileHidden: true },
-  { id: 4, top: '38%', size: 34, dur: 16, delay: -10, dir: 'ltr', mobileHidden: true },
-  { id: 5, top: '20%', size: 20, dur: 21, delay: -15, dir: 'rtl', mobileHidden: false }
+// Larger, articulated gliding ravens & gothic bats across the Tim Burton swirl hero
+const GLIDING_FLYERS = [
+  { id: 0, kind: 'raven', top: '10%', size: 82, dur: 15.5, delay: -2, dir: 'ltr', depth: 'front', mobileHidden: false },
+  { id: 1, kind: 'bat', top: '24%', size: 58, dur: 13.5, delay: -7, dir: 'rtl', depth: 'mid', mobileHidden: false },
+  { id: 2, kind: 'bat', top: '56%', size: 68, dur: 14.5, delay: -11, dir: 'ltr', depth: 'front', mobileHidden: false },
+  { id: 3, kind: 'raven', top: '66%', size: 56, dur: 19, delay: -4.5, dir: 'rtl', depth: 'far', mobileHidden: true },
+  { id: 4, kind: 'raven', top: '36%', size: 74, dur: 16.5, delay: -9.5, dir: 'ltr', depth: 'mid', mobileHidden: true },
+  { id: 5, kind: 'bat', top: '17%', size: 50, dur: 18, delay: -14, dir: 'rtl', depth: 'far', mobileHidden: false }
 ];
 
 // Gentle rising pumpkin-amber & electric-yellow Halloween embers
@@ -122,26 +122,95 @@ const HAUNT_EXPLOSION_SHARDS = Array.from({ length: 36 }, (_, i) => {
   };
 });
 
-// 5 bats fluttering from the top-left Raven nav logo on click during October!
+// 5 articulated ravens & bats fluttering from the top-left Raven nav logo on click during October!
 const RAVEN_BURST_BATS = [
-  { id: 0, tx: '14vw', ty: '8vh', dur: '1.6s', delay: '0s', size: 22 },
-  { id: 1, tx: '22vw', ty: '-2vh', dur: '1.8s', delay: '0.06s', size: 18 },
-  { id: 2, tx: '9vw', ty: '18vh', dur: '1.7s', delay: '0.1s', size: 20 },
-  { id: 3, tx: '28vw', ty: '14vh', dur: '2.0s', delay: '0.14s', size: 16 },
-  { id: 4, tx: '18vw', ty: '24vh', dur: '1.9s', delay: '0.08s', size: 24 }
+  { id: 0, kind: 'raven', tx: '16vw', ty: '8vh', dur: '1.7s', delay: '0s', size: 46 },
+  { id: 1, kind: 'bat', tx: '24vw', ty: '-3vh', dur: '1.85s', delay: '0.06s', size: 38 },
+  { id: 2, kind: 'bat', tx: '10vw', ty: '19vh', dur: '1.75s', delay: '0.1s', size: 42 },
+  { id: 3, kind: 'raven', tx: '30vw', ty: '15vh', dur: '2.05s', delay: '0.14s', size: 44 },
+  { id: 4, kind: 'bat', tx: '19vw', ty: '25vh', dur: '1.9s', delay: '0.08s', size: 48 }
 ];
 
-function BatSilhouette({ size = 24, className = '' }) {
+function GothicBat({ size = 56, className = '' }) {
   return (
     <svg
       width={size}
-      height={Math.round(size * 0.52)}
-      viewBox="0 0 64 34"
-      className={className}
-      fill="currentColor"
+      height={Math.round(size * 0.6)}
+      viewBox="0 0 120 72"
+      className={`hw-flyer-svg ${className}`}
       aria-hidden="true"
     >
-      <path d="M32 10c-2 0-3.5-2.5-5-4-1.5 2.5-2 5-2 6-5-3-12-7-24-4 5 4 7 9 6 14 5-2 10-2 14 1 3-3 6-2 11 4 5-6 8-7 11-4 4-3 9-3 14-1-1-5 1-10 6-14-12-3-19 1-24 4 0-1-.5-3.5-2-6-1.5 1.5-3 4-5 4z" />
+      <g className="hw-wing-left">
+        <path
+          d="M 54 33 C 42 15, 22 9, 4 17 C 12 27, 13 36, 9 48 C 19 42, 28 44, 33 53 C 39 45, 46 44, 54 45 Z"
+          fill="#07070c"
+          stroke="rgba(255, 192, 92, 0.45)"
+          strokeWidth="1.25"
+          strokeLinejoin="round"
+        />
+      </g>
+      <g className="hw-wing-right">
+        <path
+          d="M 66 33 C 78 15, 98 9, 116 17 C 108 27, 107 36, 111 48 C 101 42, 92 44, 87 53 C 81 45, 74 44, 66 45 Z"
+          fill="#07070c"
+          stroke="rgba(255, 192, 92, 0.45)"
+          strokeWidth="1.25"
+          strokeLinejoin="round"
+        />
+      </g>
+      <path
+        d="M 54 32 L 55 20 L 59 27 L 61 27 L 65 20 L 66 32 C 67 41, 64 52, 60 58 C 56 52, 53 41, 54 32 Z"
+        fill="#07070c"
+        stroke="rgba(255, 212, 120, 0.5)"
+        strokeWidth="1.15"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function BurtonRaven({ size = 70, className = '' }) {
+  return (
+    <svg
+      width={size}
+      height={Math.round(size * 0.6)}
+      viewBox="0 0 132 78"
+      className={`hw-flyer-svg is-raven ${className}`}
+      aria-hidden="true"
+    >
+      <g className="hw-wing-left is-raven">
+        <path
+          d="M 60 36 C 46 13, 24 7, 4 15 L 14 23 L 7 28 L 18 33 L 12 39 L 25 41 C 36 45, 48 44, 60 44 Z"
+          fill="#07070c"
+          stroke="rgba(255, 206, 108, 0.46)"
+          strokeWidth="1.25"
+          strokeLinejoin="round"
+        />
+      </g>
+      <g className="hw-wing-right is-raven">
+        <path
+          d="M 72 36 C 86 13, 108 7, 128 15 L 118 23 L 125 28 L 114 33 L 120 39 L 107 41 C 96 45, 84 44, 72 44 Z"
+          fill="#07070c"
+          stroke="rgba(255, 206, 108, 0.46)"
+          strokeWidth="1.25"
+          strokeLinejoin="round"
+        />
+      </g>
+      {/* Fanned raven tail + hooked beak silhouette */}
+      <path
+        d="M 61 44 L 54 67 L 61 62 L 66 71 L 71 62 L 78 67 L 71 44 Z"
+        fill="#07070c"
+        stroke="rgba(255, 206, 108, 0.42)"
+        strokeWidth="1.1"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M 60 34 C 60 25, 62 19, 66 18 C 69 18, 72 20, 74 23 L 83 21 L 75 27 C 74 34, 73 41, 71 46 L 61 46 C 59 41, 59 37, 60 34 Z"
+        fill="#07070c"
+        stroke="rgba(255, 224, 130, 0.52)"
+        strokeWidth="1.15"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
@@ -302,20 +371,24 @@ export default function HalloweenTheme({ season, onHeroStateChange, onRegisterCo
         </svg>
       </div>
 
-      {/* 2. Gliding Bat & Raven Silhouettes Across the Tim Burton Swirl + Low Moonlit Mist */}
+      {/* 2. Gliding Articulated Ravens & Gothic Bats Across the Tim Burton Swirl + Low Moonlit Mist */}
       <div className="halloween-hero-atmosphere" aria-hidden="true">
         <div className="halloween-moonlit-mist" />
-        {GLIDING_BATS.map((bat) => (
+        {GLIDING_FLYERS.map((flyer) => (
           <span
-            key={bat.id}
-            className={`halloween-gliding-bat dir-${bat.dir}${bat.mobileHidden ? ' snow-desktop-only' : ''}`}
+            key={flyer.id}
+            className={`halloween-gliding-bat dir-${flyer.dir} depth-${flyer.depth}${flyer.mobileHidden ? ' snow-desktop-only' : ''}`}
             style={{
-              top: bat.top,
-              '--bat-dur': `${bat.dur}s`,
-              '--bat-delay': `${bat.delay}s`
+              top: flyer.top,
+              '--bat-dur': `${flyer.dur}s`,
+              '--bat-delay': `${flyer.delay}s`
             }}
           >
-            <BatSilhouette size={bat.size} className="halloween-bat-wings" />
+            {flyer.kind === 'raven' ? (
+              <BurtonRaven size={flyer.size} />
+            ) : (
+              <GothicBat size={flyer.size} />
+            )}
           </span>
         ))}
       </div>
@@ -331,7 +404,7 @@ export default function HalloweenTheme({ season, onHeroStateChange, onRegisterCo
         ))}
       </div>
 
-      {/* 4. 360° Halloween Hero Explosion (Lightning Flash + Bats + Glowing Embers) */}
+      {/* 4. 360° Halloween Hero Explosion (Lightning Flash + Articulated Bats/Ravens + Glowing Embers) */}
       {explosionKey > 0 && phase !== 'countdown' && (
         <div key={explosionKey} className="wired-ny-explosion-layer" aria-hidden="true">
           <span className="halloween-lightning-flash" />
@@ -341,13 +414,14 @@ export default function HalloweenTheme({ season, onHeroStateChange, onRegisterCo
               className={`wired-ny-explosion-shard${shard.isBat ? ' is-bat-shard' : ''}${shard.mobileHidden ? ' confetti-desktop-only' : ''}`}
               style={shard.style}
             >
-              {shard.isBat && <BatSilhouette size={22} />}
+              {shard.isBat &&
+                (shard.id % 6 === 0 ? <BurtonRaven size={46} /> : <GothicBat size={42} />)}
             </span>
           ))}
         </div>
       )}
 
-      {/* 5. Raven Logo Easter Egg Bat Burst (triggers when clicking the Raven nav logo in Oct!) */}
+      {/* 5. Raven Logo Easter Egg Burst (triggers when clicking the Raven nav logo in Oct!) */}
       {ravenBurstKey > 0 && (
         <div key={ravenBurstKey} className="halloween-raven-burst" aria-hidden="true">
           {RAVEN_BURST_BATS.map((b) => (
@@ -361,7 +435,7 @@ export default function HalloweenTheme({ season, onHeroStateChange, onRegisterCo
                 '--rb-delay': b.delay
               }}
             >
-              <BatSilhouette size={b.size} />
+              {b.kind === 'raven' ? <BurtonRaven size={b.size} /> : <GothicBat size={b.size} />}
             </span>
           ))}
         </div>

@@ -14302,44 +14302,102 @@ html[data-season-theme='halloween'] .ios-hero-glass-Dock > :not(.frost-glass-ove
 
 .halloween-gliding-bat {
   position: absolute;
-  color: rgba(14, 14, 20, 0.92);
-  filter: drop-shadow(0 0 8px rgba(255, 120, 0, 0.45));
   will-change: transform;
+  filter: drop-shadow(0 0 10px rgba(255, 130, 20, 0.45)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.72));
+}
+
+.halloween-gliding-bat.depth-far {
+  opacity: 0.72;
+}
+
+.halloween-gliding-bat.depth-mid {
+  opacity: 0.88;
+}
+
+.halloween-gliding-bat.depth-front {
+  opacity: 0.98;
 }
 
 .halloween-gliding-bat.dir-ltr {
-  left: -60px;
-  animation: wiredBatGlideLTR var(--bat-dur, 17s) linear var(--bat-delay, 0s) infinite;
+  left: -100px;
+  animation: wiredBatGlideLTR var(--bat-dur, 16s) linear var(--bat-delay, 0s) infinite;
 }
 
 .halloween-gliding-bat.dir-rtl {
-  right: -60px;
-  animation: wiredBatGlideRTL var(--bat-dur, 19s) linear var(--bat-delay, 0s) infinite;
+  right: -100px;
+  animation: wiredBatGlideRTL var(--bat-dur, 18s) linear var(--bat-delay, 0s) infinite;
 }
 
-.halloween-bat-wings {
-  animation: wiredBatFlap 0.65s ease-in-out infinite alternate;
+/* True articulated left & right SVG wingbeats — zero vertical body squishing! */
+.hw-flyer-svg {
+  display: block;
+  overflow: visible;
 }
 
-@keyframes wiredBatFlap {
-  0% { transform: scaleY(1); }
-  100% { transform: scaleY(0.68); }
+.hw-wing-left {
+  transform-box: view-box;
+  transform-origin: 54px 35px;
+  animation: wiredWingFlapLeft 0.56s ease-in-out infinite alternate;
+}
+
+.hw-wing-right {
+  transform-box: view-box;
+  transform-origin: 66px 35px;
+  animation: wiredWingFlapRight 0.56s ease-in-out infinite alternate;
+}
+
+.hw-wing-left.is-raven {
+  transform-origin: 60px 38px;
+  animation: wiredRavenWingLeft 0.95s ease-in-out infinite alternate;
+}
+
+.hw-wing-right.is-raven {
+  transform-origin: 72px 38px;
+  animation: wiredRavenWingRight 0.95s ease-in-out infinite alternate;
+}
+
+@keyframes wiredWingFlapLeft {
+  0% { transform: rotate(-22deg); }
+  100% { transform: rotate(18deg); }
+}
+
+@keyframes wiredWingFlapRight {
+  0% { transform: rotate(22deg); }
+  100% { transform: rotate(-18deg); }
+}
+
+@keyframes wiredRavenWingLeft {
+  0% { transform: rotate(-16deg); }
+  100% { transform: rotate(15deg); }
+}
+
+@keyframes wiredRavenWingRight {
+  0% { transform: rotate(16deg); }
+  100% { transform: rotate(-15deg); }
 }
 
 @keyframes wiredBatGlideLTR {
-  0% { transform: translate3d(0, 0, 0) rotate(-6deg); opacity: 0; }
-  8% { opacity: 0.85; }
-  50% { transform: translate3d(56vw, -22px, 0) rotate(5deg); }
-  92% { opacity: 0.85; }
-  100% { transform: translate3d(114vw, 8px, 0) rotate(-4deg); opacity: 0; }
+  0% { transform: translate3d(0, 12px, 0) rotate(-4deg); opacity: 0; }
+  8% { opacity: 1; }
+  30% { transform: translate3d(34vw, -18px, 0) rotate(4deg); }
+  62% { transform: translate3d(70vw, 14px, 0) rotate(-3deg); }
+  92% { opacity: 1; }
+  100% { transform: translate3d(118vw, -10px, 0) rotate(3deg); opacity: 0; }
 }
 
 @keyframes wiredBatGlideRTL {
-  0% { transform: translate3d(0, 0, 0) scaleX(-1) rotate(-6deg); opacity: 0; }
-  8% { opacity: 0.85; }
-  50% { transform: translate3d(-56vw, 18px, 0) scaleX(-1) rotate(5deg); }
-  92% { opacity: 0.85; }
-  100% { transform: translate3d(-114vw, -10px, 0) scaleX(-1) rotate(-4deg); opacity: 0; }
+  0% { transform: translate3d(0, -10px, 0) scaleX(-1) rotate(-4deg); opacity: 0; }
+  8% { opacity: 1; }
+  32% { transform: translate3d(-36vw, 16px, 0) scaleX(-1) rotate(4deg); }
+  64% { transform: translate3d(-72vw, -16px, 0) scaleX(-1) rotate(-3deg); }
+  92% { opacity: 1; }
+  100% { transform: translate3d(-118vw, 12px, 0) scaleX(-1) rotate(3deg); opacity: 0; }
+}
+
+@media (max-width: 768px) {
+  .hw-flyer-svg {
+    transform: scale(0.74);
+  }
 }
 
 /* ---- Rising Embers (Halloween & Valentine's) ---- */
@@ -14608,7 +14666,8 @@ html[data-season-theme='stpatricks'] .ios-dynamic-island-nav {
   .halloween-web-strand,
   .halloween-rappelling-spider,
   .halloween-gliding-bat,
-  .halloween-bat-wings,
+  .hw-wing-left,
+  .hw-wing-right,
   .halloween-moonlit-mist,
   .halloween-ember-dot,
   .halloween-lightning-flash,

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2027-01-01T04:09:37.098Z",
+  "generatedAt": "2027-01-01T04:19:08.262Z",
   "masterDocPath": "BRAIN.md",
   "healthStatus": {
     "overall": "HEALTHY",
@@ -759,8 +759,8 @@
       {
         "file": "src/styles.css",
         "name": "styles.css",
-        "lines": 14692,
-        "sizeKb": 294.6
+        "lines": 14710,
+        "sizeKb": 295
       }
     ]
   },
@@ -1147,6 +1147,11 @@
   ],
   "recentCommits": [
     {
+      "hash": "8063918",
+      "date": "2026-12-31",
+      "subject": "Upgrade Halloween flyers to larger articulated Gothic Bats & Tim Burton Ravens with true SVG wingbeats"
+    },
+    {
       "hash": "4f9b0d0",
       "date": "2026-12-31",
       "subject": "Launch Automatic Year-Round Seasons & Holidays Engine with VIP Tim Burton Halloween Edition, per-theme lazy chunks, and Admin previewer"
@@ -1215,11 +1220,6 @@
       "hash": "993313d",
       "date": "2026-10-31",
       "subject": "Update Video Production page headline to VIDEO PRODUCTION FOR LEGENDS"
-    },
-    {
-      "hash": "d0809fc",
-      "date": "2026-10-29",
-      "subject": "Center .subview-hero-lead and .subview-section-head on AI Web & SEO page"
     }
   ]
 }

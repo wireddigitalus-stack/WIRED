@@ -14426,6 +14426,25 @@ html[data-season-theme='halloween'] .ios-hero-glass-Dock > :not(.frost-glass-ove
     inset 0 1px 0 rgba(255, 238, 0, 0.35);
 }
 
+.hero-ny-morph-overlay.morph-theme-halloween {
+  font-size: 0.7em;
+  letter-spacing: 0.02em;
+}
+
+.hero-ny-morph-overlay.morph-theme-halloween .hero-bolt-wrapper {
+  transform: scale(0.76);
+  margin: 0 -0.06em;
+}
+
+.hero-ny-morph-overlay.morph-theme-july4 {
+  font-size: 0.82em;
+  letter-spacing: 0.02em;
+}
+
+.hero-ny-morph-overlay.morph-theme-july4 .hero-bolt-wrapper {
+  transform: scale(0.84);
+}
+
 .hero-ny-morph-overlay.morph-theme-halloween .hero-word-ny-white {
   color: #ffee00;
   text-shadow:
@@ -14436,7 +14455,6 @@ html[data-season-theme='halloween'] .ios-hero-glass-Dock > :not(.frost-glass-ove
 
 .hero-ny-morph-overlay.morph-theme-halloween .hero-word-ny-yellow {
   color: #ff6b00;
-  font-size: 0.82em;
   text-shadow:
     0 2px 0 #050505,
     4px 6px 0 rgba(5, 5, 5, 0.94),
